@@ -26,7 +26,7 @@
     "drupal/entity": "^1.0",
     "drupal/addtoany": "~2.0.6",
     "drupal/ds": "^3.37",
-    "drupal/geofield_map": "~11.1.2",
+    "drupal/geofield_map": "^11.1",
     "drupal/back_to_top": "~3.0.3",
     "drupal/address": "~2.0.2",
     "drupal/contact_block": "^2.0.3",

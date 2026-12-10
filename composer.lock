@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a89bb29404befc2995da987b8d5b6864",
+    "content-hash": "efc3fdec79cf22214dd01e7f668582d1",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -4854,27 +4854,33 @@
         },
         {
             "name": "drupal/geofield_map",
-            "version": "11.1.9",
+            "version": "11.1.10",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/geofield_map.git",
-                "reference": "11.1.9"
+                "reference": "11.1.10"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/geofield_map-11.1.9.zip",
-                "reference": "11.1.9",
-                "shasum": "635d35241f9cc389dc27480c2f50436eca5ef9db"
+                "url": "https://ftp.drupal.org/files/projects/geofield_map-11.1.10.zip",
+                "reference": "11.1.10",
+                "shasum": "0aa34e1878a09792e2219c9ceb440d11f6e96178"
             },
             "require": {
                 "drupal/core": "^10.3 || ^11",
                 "drupal/geofield": "^1.31 || ^10.3"
             },
+            "require-dev": {
+                "drupal/key": "^1.0"
+            },
+            "suggest": {
+                "drupal/key": "Allows storing the Google Maps API key with the Key module."
+            },
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "11.1.9",
-                    "datestamp": "1777543475",
+                    "version": "11.1.10",
+                    "datestamp": "1796235666",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
@@ -4894,11 +4900,15 @@
             ],
             "description": "Geofield Map is an advanced, complete and easy-to-use Geo Mapping solution for Drupal 8, based on and fully compatible with the Geofield module.",
             "homepage": "https://www.drupal.org/project/geofield_map",
+            "keywords": [
+                "Actively maintained",
+                "Content editing experience"
+            ],
             "support": {
                 "source": "https://git.drupalcode.org/project/geofield_map",
                 "issues": "https://www.drupal.org/project/issues/geofield_map"
             },
-            "published-time": "2026-04-30T10:01:50+00:00"
+            "published-time": "2026-12-01T16:12:03+00:00"
         },
         {
             "name": "drupal/google_tag",
