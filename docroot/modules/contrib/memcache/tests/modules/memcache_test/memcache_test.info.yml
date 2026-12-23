@@ -1,11 +1,12 @@
-name: 'Memcache test'
+name: Memcache test
 type: module
-description: 'Support module for memcache testing.'
+description: Simulates a memcached proxy that does not implement the "stats" command.
 package: Testing
+hidden: true
 dependencies:
   - memcache:memcache
 
-# Information added by Drupal.org packaging script on 2024-07-11
-version: '8.x-2.6'
+# Information added by Drupal.org packaging script on 2026-12-03
+version: '8.x-2.11'
 project: 'memcache'
-datestamp: 1720732162
+datestamp: 1796263007
