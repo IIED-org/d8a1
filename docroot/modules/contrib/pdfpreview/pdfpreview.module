@@ -6,30 +6,31 @@
  */
 
 use Drupal\Core\Entity\EntityInterface;
+use Drupal\Core\Hook\Attribute\LegacyHook;
+use Drupal\pdfpreview\Hook\PdfpreviewHooks;
 
 /**
  * Implements hook_theme().
  */
+#[LegacyHook]
 function pdfpreview_theme($existing, $type, $theme, $path) {
-  return [
-    'pdfpreview_formatter' => [
-      'render element' => 'element',
-    ],
-  ];
+  return \Drupal::service(PdfpreviewHooks::class)->theme($existing, $type, $theme, $path);
 }
 
 /**
  * Implements hook_ENTITY_TYPE_update().
  */
+#[LegacyHook]
 function pdfpreview_file_update(EntityInterface $file) {
-  \Drupal::service('pdfpreview.generator')->updatePDFPreview($file);
+  \Drupal::service(PdfpreviewHooks::class)->fileUpdate($file);
 }
 
 /**
  * Implements hook_ENTITY_TYPE_delete().
  */
+#[LegacyHook]
 function pdfpreview_file_delete(EntityInterface $file) {
-  \Drupal::service('pdfpreview.generator')->deletePDFPreview($file);
+  \Drupal::service(PdfpreviewHooks::class)->fileDelete($file);
 }
 
 /**
@@ -41,9 +42,7 @@ function pdfpreview_file_delete(EntityInterface $file) {
  *   An associative array containing:
  *   - element: An associative array containing the properties of the element.
  */
+#[LegacyHook]
 function template_preprocess_pdfpreview_formatter(array &$variables) {
-  $settings = $variables['element']['#settings'];
-  $variables['tag'] = $settings['tag'];
-  $variables['fid'] = $variables['element']['#fid'];
-  $variables['description'] = $settings['show_description'] ? $variables['element']['#description'] : '';
+  \Drupal::service(PdfpreviewHooks::class)->preprocessPdfpreviewFormatter($variables);
 }

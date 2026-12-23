@@ -4,6 +4,7 @@
 
 namespace Drupal\pdfpreview;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Component\Transliteration\TransliterationInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\File\FileSystemInterface;
@@ -108,7 +109,13 @@ class PDFPreviewGenerator {
     $uri = $this->getDestinationURI($file);
     if (file_exists($uri)) {
       $this->fileSystem->delete($uri);
-      image_path_flush($uri);
+      DeprecationHelper::backwardsCompatibleCall(
+        \Drupal::VERSION,
+        '11.4.0',
+        // @phpstan-ignore-next-line globalDrupalDependencyInjection.useDependencyInjection
+        fn () => \Drupal::service('Drupal\image\ImageDerivativeUtilities')->pathFlush($uri),
+        fn () => image_path_flush($uri),
+      );
     }
   }
 
@@ -120,7 +127,12 @@ class PDFPreviewGenerator {
    */
   public function updatePDFPreview(File $file) {
     /** @var \Drupal\file\Entity\File $original */
-    $original = $file->original;
+    $original = DeprecationHelper::backwardsCompatibleCall(
+      \Drupal::VERSION,
+      '11.2.0',
+      fn () => $file->getOriginal(),
+      fn () => $file->original,
+    ) ?? $file;
     if ($file->getFileUri() != $original->getFileUri()
       || filesize($file->getFileUri()) != filesize($original->getFileUri())) {
       $this->deletePDFPreview($original);
@@ -140,6 +152,9 @@ class PDFPreviewGenerator {
    */
   protected function createPDFPreview(File $file, $destination) {
     $file_uri = $file->getFileUri();
+    if (!file_exists($file_uri)) {
+      return FALSE;
+    }
     $local_path = $this->fileSystem->realpath($file_uri);
     $config = $this->configFactory->get('pdfpreview.settings');
 
@@ -183,7 +198,12 @@ class PDFPreviewGenerator {
     $output_path = $scheme . '://' . $config->get('path');
 
     if ($config->get('filenames') == 'human') {
-      $filename = $this->fileSystem->basename($file->getFileUri(), '.pdf');
+      $filename = DeprecationHelper::backwardsCompatibleCall(
+        \Drupal::VERSION,
+        '11.3.0',
+        fn () => basename($file->getFileUri(), '.pdf'),
+        fn () => $this->fileSystem->basename($file->getFileUri(), '.pdf'),
+      );
       $filename = $this->transliteration->transliterate($filename, $langcode);
       $filename = $file->id() . '-' . $filename;
     }

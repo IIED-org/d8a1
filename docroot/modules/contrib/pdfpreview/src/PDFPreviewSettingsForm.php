@@ -12,6 +12,9 @@ class PDFPreviewSettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return string
+   *   The form ID.
    */
   public function getFormId() {
     return 'pdfpreview_settings_form';
@@ -19,6 +22,9 @@ class PDFPreviewSettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The names of the editable configuration objects.
    */
   protected function getEditableConfigNames() {
     return ['pdfpreview.settings'];
@@ -26,6 +32,9 @@ class PDFPreviewSettingsForm extends ConfigFormBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The form structure.
    */
   public function buildForm(array $form, FormStateInterface $form_state) {
     $config = $this->config('pdfpreview.settings');

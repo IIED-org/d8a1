@@ -2,26 +2,26 @@
 
 namespace Drupal\pdfpreview\Plugin\Field\FieldFormatter;
 
+use Drupal\Component\Utility\DeprecationHelper;
 use Drupal\Core\Cache\Cache;
 use Drupal\Core\Config\ConfigFactoryInterface;
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Image\ImageFactory;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\image\Plugin\Field\FieldFormatter\ImageFormatter;
 use Drupal\pdfpreview\PDFPreviewGenerator;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of the 'pdfpreview' formatter.
- *
- * @FieldFormatter(
- *   id = "pdfpreview",
- *   label = @Translation("PDF Preview"),
- *   field_types = {
- *     "file"
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'pdfpreview',
+  label: new TranslatableMarkup('PDF Preview'),
+  field_types: ['file'],
+)]
 class PDFPreviewFormatter extends ImageFormatter {
 
   /**
@@ -47,6 +47,9 @@ class PDFPreviewFormatter extends ImageFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The formatter instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     $instance = parent::create($container, $configuration, $plugin_id, $plugin_definition);
@@ -88,6 +91,9 @@ class PDFPreviewFormatter extends ImageFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default settings, keyed by setting name.
    */
   public static function defaultSettings() {
     $config = \Drupal::config('pdfpreview.settings');
@@ -100,6 +106,9 @@ class PDFPreviewFormatter extends ImageFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The settings form elements.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
     $form = parent::settingsForm($form, $form_state);
@@ -121,7 +130,7 @@ class PDFPreviewFormatter extends ImageFormatter {
       '#type' => 'checkbox',
       '#title' => $this->t('Fallback to default file formatter'),
       '#description' => $this->t('When enabled, non-PDF files will be formatted using a default file formatter.'),
-      '#default_value' => (boolean) $this->getSetting('fallback_formatter'),
+      '#default_value' => (bool) $this->getSetting('fallback_formatter'),
       '#return_value' => $this->configFactory->get('pdfpreview.settings')->get('fallback_formatter'),
     ];
     return $form;
@@ -129,6 +138,9 @@ class PDFPreviewFormatter extends ImageFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   Lines of the settings summary.
    */
   public function settingsSummary() {
     $summary = parent::settingsSummary();
@@ -146,6 +158,9 @@ class PDFPreviewFormatter extends ImageFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A render array for each field item, keyed by delta.
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
     $elements = [];
@@ -215,10 +230,9 @@ class PDFPreviewFormatter extends ImageFormatter {
           $item->uri = $preview_uri;
           $item->width = $preview->getWidth();
           $item->height = $preview->getHeight();
-          $elements[$delta] = [
+          $element = [
             '#theme' => 'image_formatter',
             '#item' => $item,
-            '#item_attributes' => $item_attributes,
             '#image_style' => $image_style_setting,
             '#url' => $url,
             '#cache' => [
@@ -226,6 +240,12 @@ class PDFPreviewFormatter extends ImageFormatter {
               'contexts' => $cache_contexts,
             ],
           ];
+          $elements[$delta] = DeprecationHelper::backwardsCompatibleCall(
+            \Drupal::VERSION,
+            '11.4.0',
+            fn () => $element + ['#attributes' => $item_attributes],
+            fn () => $element + ['#item_attributes' => $item_attributes],
+          );
         }
       }
       if (!$show_preview) {

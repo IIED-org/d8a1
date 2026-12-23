@@ -17,7 +17,7 @@
   "license": "GPL-2.0-or-later",
   "minimum-stability": "dev",
   "require": {
-    "drupal/core": "^10 || ^11",
-    "drupal/imagemagick": "^3.7 || ^4.0"
+    "drupal/core": "^10.3 || ^11 || ^12",
+    "drupal/imagemagick": "^4.0 || ^5.0"
   }
 }

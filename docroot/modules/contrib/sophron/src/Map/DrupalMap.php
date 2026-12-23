@@ -16,7 +16,7 @@ class DrupalMap extends AbstractMap {
   /**
    * Singleton instance.
    *
-   * @var \FileEye\MimeMap\Map\MapInterface
+   * @var \FileEye\MimeMap\Map\MapInterface<MimeMap>
    */
   protected static $instance;
 
@@ -46,7 +46,7 @@ class DrupalMap extends AbstractMap {
    *
    * DO NOT CHANGE THE MAPPING ARRAY MANUALLY.
    *
-   * @var array<string, array<int|string, array<string, array<int, string>>>>
+   * @var MimeMap
    *
    * @internal
    */
@@ -154,6 +154,17 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'atomsvc',
+      ),
+    ),
+    'application/buildstream+yaml' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'BuildStream element',
+      ),
+      'e' =>
+      array (
+        0 => 'bst',
       ),
     ),
     'application/cbor' =>
@@ -427,6 +438,17 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'gz',
+      ),
+    ),
+    'application/har+json' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'HTTP archive',
+      ),
+      'e' =>
+      array (
+        0 => 'har',
       ),
     ),
     'application/hta' =>
@@ -1452,6 +1474,18 @@ class DrupalMap extends AbstractMap {
         0 => 'srx',
       ),
     ),
+    'application/spdx+json' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SPDX SBOM document',
+        1 => 'SPDX SBOM: Software Package Data Exchange Software Bill Of Materials',
+      ),
+      'e' =>
+      array (
+        0 => 'spdx.json',
+      ),
+    ),
     'application/sql' =>
     array (
       'a' =>
@@ -1510,6 +1544,22 @@ class DrupalMap extends AbstractMap {
         1 => 'teicorpus',
       ),
     ),
+    'application/texinfo' =>
+    array (
+      'a' =>
+      array (
+        0 => 'text/x-texinfo',
+      ),
+      'desc' =>
+      array (
+        0 => 'TeXInfo document',
+      ),
+      'e' =>
+      array (
+        0 => 'texi',
+        1 => 'texinfo',
+      ),
+    ),
     'application/thraud+xml' =>
     array (
       'e' =>
@@ -1550,6 +1600,19 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'trig',
+      ),
+    ),
+    'application/typescript' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'TypeScript program',
+      ),
+      'e' =>
+      array (
+        0 => 'cts',
+        1 => 'mts',
+        2 => 'ts',
       ),
     ),
     'application/vnd.3gpp.pic-bw-large' =>
@@ -1861,6 +1924,17 @@ class DrupalMap extends AbstractMap {
         0 => 'pkpass',
       ),
     ),
+    'application/vnd.apple.pkpasses' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Apple Wallet passes bundle',
+      ),
+      'e' =>
+      array (
+        0 => 'pkpasses',
+      ),
+    ),
     'application/vnd.aristanetworks.swi' =>
     array (
       'e' =>
@@ -1901,6 +1975,21 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'rep',
+      ),
+    ),
+    'application/vnd.bzip3' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/x-bzip3',
+      ),
+      'desc' =>
+      array (
+        0 => 'Bzip3 archive',
+      ),
+      'e' =>
+      array (
+        0 => 'bz3',
       ),
     ),
     'application/vnd.chemdraw+xml' =>
@@ -2136,6 +2225,30 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'pcurl',
+      ),
+    ),
+    'application/vnd.cyclonedx+json' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'CycloneDX BOM document',
+        1 => 'BOM: Bill Of Materials',
+      ),
+      'e' =>
+      array (
+        0 => 'cdx.json',
+      ),
+    ),
+    'application/vnd.cyclonedx+xml' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'CycloneDX BOM document',
+        1 => 'BOM: Bill Of Materials',
+      ),
+      'e' =>
+      array (
+        0 => 'cdx.xml',
       ),
     ),
     'application/vnd.dart' =>
@@ -2928,6 +3041,18 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'qfx',
+      ),
+    ),
+    'application/vnd.ipld.car' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Archive used for storing and transporting IPLD (InterPlanetary Linked Data)',
+        1 => 'CAR: Content Addressable aRchive',
+      ),
+      'e' =>
+      array (
+        0 => 'car',
       ),
     ),
     'application/vnd.ipunplugged.rcprofile' =>
@@ -3815,6 +3940,22 @@ class DrupalMap extends AbstractMap {
         0 => 'nlu',
       ),
     ),
+    'application/vnd.nintendo.nitro.rom' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/x-nintendo-ds-rom',
+      ),
+      'desc' =>
+      array (
+        0 => 'Nintendo DS ROM',
+        1 => 'DS: Dual Screen/Developers\' System',
+      ),
+      'e' =>
+      array (
+        0 => 'nds',
+      ),
+    ),
     'application/vnd.nintendo.snes.rom' =>
     array (
       'a' =>
@@ -4640,7 +4781,8 @@ class DrupalMap extends AbstractMap {
       ),
       'e' =>
       array (
-        0 => 'sqlite3',
+        0 => 'sqlite',
+        1 => 'sqlite3',
       ),
     ),
     'application/vnd.squashfs' =>
@@ -5316,6 +5458,17 @@ class DrupalMap extends AbstractMap {
         0 => 'ace',
       ),
     ),
+    'application/x-alpine-package-keeper-package' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Alpine Package Keeper package',
+      ),
+      'e' =>
+      array (
+        0 => 'apk',
+      ),
+    ),
     'application/x-alz' =>
     array (
       'desc' =>
@@ -5325,6 +5478,18 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'alz',
+      ),
+    ),
+    'application/x-amf' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'AMF 3D model',
+        1 => 'AMF: Additive Manufacturing File',
+      ),
+      'e' =>
+      array (
+        0 => 'amf',
       ),
     ),
     'application/x-amiga-disk-format' =>
@@ -5522,17 +5687,6 @@ class DrupalMap extends AbstractMap {
         0 => 'aas',
       ),
     ),
-    'application/x-awk' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'AWK script',
-      ),
-      'e' =>
-      array (
-        0 => 'awk',
-      ),
-    ),
     'application/x-bat' =>
     array (
       'a' =>
@@ -5601,6 +5755,33 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'bps',
+      ),
+    ),
+    'application/x-brotli' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/brotli',
+      ),
+      'desc' =>
+      array (
+        0 => 'Brotli archive',
+      ),
+      'e' =>
+      array (
+        0 => 'br',
+      ),
+    ),
+    'application/x-brotli-compressed-tar' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Tar archive (brotli-compressed)',
+      ),
+      'e' =>
+      array (
+        0 => 'tar.br',
+        1 => 'tbr',
       ),
     ),
     'application/x-bsdiff' =>
@@ -5680,17 +5861,6 @@ class DrupalMap extends AbstractMap {
         0 => 'tar.bz2',
         1 => 'tbz2',
         2 => 'tb2',
-      ),
-    ),
-    'application/x-bzip3' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'Bzip3 archive',
-      ),
-      'e' =>
-      array (
-        0 => 'bz3',
       ),
     ),
     'application/x-bzip3-compressed-tar' =>
@@ -5792,6 +5962,30 @@ class DrupalMap extends AbstractMap {
         0 => 'chat',
       ),
     ),
+    'application/x-chip8-octo-source' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'CHIP-8 Octo source',
+      ),
+      'e' =>
+      array (
+        0 => '8o',
+      ),
+    ),
+    'application/x-chip8-program' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'CHIP-8 program',
+      ),
+      'e' =>
+      array (
+        0 => 'ch8',
+        1 => 'sc8',
+        2 => 'xo8',
+      ),
+    ),
     'application/x-cisco-vpn-settings' =>
     array (
       'desc' =>
@@ -5801,6 +5995,128 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'pcf',
+      ),
+    ),
+    'application/x-commodore-crt' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore cartridge',
+      ),
+      'e' =>
+      array (
+        0 => 'crt',
+      ),
+    ),
+    'application/x-commodore-d64-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore 1571 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'd64',
+      ),
+    ),
+    'application/x-commodore-d71-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore 1571 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'd71',
+      ),
+    ),
+    'application/x-commodore-d80-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore 8050 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'd80',
+      ),
+    ),
+    'application/x-commodore-d81-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore 1581 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'd81',
+      ),
+    ),
+    'application/x-commodore-d82-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore 8250 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'd82',
+      ),
+    ),
+    'application/x-commodore-d90-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore D9090/D9060 hard disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'd90',
+      ),
+    ),
+    'application/x-commodore-g64-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore 1541 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'g64',
+      ),
+    ),
+    'application/x-commodore-g71-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore 1571 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'g71',
+      ),
+    ),
+    'application/x-commodore-tape' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore tape image',
+      ),
+      'e' =>
+      array (
+        0 => 'tap',
+        1 => 't64',
+      ),
+    ),
+    'application/x-commodore-x64-disk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Commodore C64 headered disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'x64',
       ),
     ),
     'application/x-compress' =>
@@ -5868,14 +6184,6 @@ class DrupalMap extends AbstractMap {
     ),
     'application/x-csh' =>
     array (
-      'a' =>
-      array (
-        0 => 'text/x-csh',
-      ),
-      'desc' =>
-      array (
-        0 => 'C shell script',
-      ),
       'e' =>
       array (
         0 => 'csh',
@@ -6295,6 +6603,29 @@ class DrupalMap extends AbstractMap {
         0 => 'arc',
       ),
     ),
+    'application/x-freedesktop-appstream-component' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'AppStream software component',
+      ),
+      'e' =>
+      array (
+        0 => 'metainfo.xml',
+        1 => 'appdata.xml',
+      ),
+    ),
+    'application/x-freedesktop-appstream-releases' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'AppStream releases information',
+      ),
+      'e' =>
+      array (
+        0 => 'releases.xml',
+      ),
+    ),
     'application/x-freemind' =>
     array (
       'e' =>
@@ -6345,7 +6676,9 @@ class DrupalMap extends AbstractMap {
       ),
       'e' =>
       array (
-        0 => 'iso',
+        0 => 'rvz',
+        1 => 'wia',
+        2 => 'iso',
       ),
     ),
     'application/x-gamegear-rom' =>
@@ -7123,6 +7456,17 @@ class DrupalMap extends AbstractMap {
         1 => 'lmdb',
       ),
     ),
+    'application/x-lowresnx-program' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'LowRes NX program',
+      ),
+      'e' =>
+      array (
+        0 => 'nx',
+      ),
+    ),
     'application/x-lrzip' =>
     array (
       'desc' =>
@@ -7145,6 +7489,22 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'tar.lrz',
         1 => 'tlrz',
+      ),
+    ),
+    'application/x-lx-executable' =>
+    array (
+      'desc' =>
+      array (
+        0 => '32-bit DOS executable',
+        1 => 'DOS: Disk Operating System',
+      ),
+      'e' =>
+      array (
+        0 => 'exe',
+        1 => '386',
+        2 => 'dll',
+        3 => 'sys',
+        4 => 'vxd',
       ),
     ),
     'application/x-lyx' =>
@@ -7699,17 +8059,6 @@ class DrupalMap extends AbstractMap {
         1 => 'cci',
       ),
     ),
-    'application/x-nintendo-ds-rom' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'Nintendo DS ROM',
-      ),
-      'e' =>
-      array (
-        0 => 'nds',
-      ),
-    ),
     'application/x-nintendo-switch-xci' =>
     array (
       'a' =>
@@ -7725,8 +8074,23 @@ class DrupalMap extends AbstractMap {
         0 => 'xci',
       ),
     ),
+    'application/x-nrg' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Nero Burning ROM disc image',
+      ),
+      'e' =>
+      array (
+        0 => 'nrg',
+      ),
+    ),
     'application/x-ns-proxy-autoconfig' =>
     array (
+      'desc' =>
+      array (
+        0 => 'Proxy Auto-Configuration file',
+      ),
       'e' =>
       array (
         0 => 'pac',
@@ -7736,11 +8100,11 @@ class DrupalMap extends AbstractMap {
     array (
       'a' =>
       array (
-        0 => 'text/x-nu',
+        0 => 'text/x-nushell',
       ),
       'desc' =>
       array (
-        0 => 'Nu shell script',
+        0 => 'Nushell script',
       ),
       'e' =>
       array (
@@ -7890,7 +8254,8 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'pcapng',
-        1 => 'ntar',
+        1 => 'scap',
+        2 => 'ntar',
       ),
     ),
     'application/x-perl' =>
@@ -7926,6 +8291,28 @@ class DrupalMap extends AbstractMap {
         2 => 'php4',
         3 => 'php5',
         4 => 'phps',
+      ),
+    ),
+    'application/x-pico8-rom' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'PICO-8 binary code',
+      ),
+      'e' =>
+      array (
+        0 => 'p8.rom',
+      ),
+    ),
+    'application/x-pico8-source' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'PICO-8 editable code',
+      ),
+      'e' =>
+      array (
+        0 => 'p8',
       ),
     ),
     'application/x-pkcs7-certificates' =>
@@ -8181,6 +8568,10 @@ class DrupalMap extends AbstractMap {
     ),
     'application/x-ruby' =>
     array (
+      'a' =>
+      array (
+        0 => 'text/x-ruby',
+      ),
       'desc' =>
       array (
         0 => 'Ruby script',
@@ -8310,21 +8701,6 @@ class DrupalMap extends AbstractMap {
         0 => 'so',
       ),
     ),
-    'application/x-shellscript' =>
-    array (
-      'a' =>
-      array (
-        0 => 'text/x-sh',
-      ),
-      'desc' =>
-      array (
-        0 => 'Shell script',
-      ),
-      'e' =>
-      array (
-        0 => 'sh',
-      ),
-    ),
     'application/x-shorten' =>
     array (
       'a' =>
@@ -8390,6 +8766,153 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'src.rpm',
         1 => 'spm',
+      ),
+    ),
+    'application/x-spectrum-d80' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Didaktik D40/D80 floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'd80',
+        1 => 'd40',
+      ),
+    ),
+    'application/x-spectrum-dsk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Amstrad CPC/ZX Spectrum DSK floppy disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'dsk',
+      ),
+    ),
+    'application/x-spectrum-hdf' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum HDF hard disk image',
+      ),
+      'e' =>
+      array (
+        0 => 'hdf',
+      ),
+    ),
+    'application/x-spectrum-mdr' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Sinclair Microdrive tape cartridge image',
+      ),
+      'e' =>
+      array (
+        0 => 'mdr',
+      ),
+    ),
+    'application/x-spectrum-mgt' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum/SAM Coupé MGT floppy disk image',
+        1 => 'MGT: Miles Gordon Technology',
+      ),
+      'e' =>
+      array (
+        0 => 'mgt',
+      ),
+    ),
+    'application/x-spectrum-pzx' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum PZX tape archival image',
+      ),
+      'e' =>
+      array (
+        0 => 'pzx',
+      ),
+    ),
+    'application/x-spectrum-rzx' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum RZX replay snapshot',
+      ),
+      'e' =>
+      array (
+        0 => 'rzx',
+      ),
+    ),
+    'application/x-spectrum-slt' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum SLT multiload snapshot',
+        1 => 'SLT: Super Level loader Trap',
+      ),
+      'e' =>
+      array (
+        0 => 'slt',
+      ),
+    ),
+    'application/x-spectrum-sna' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum SNA snapshot',
+      ),
+      'e' =>
+      array (
+        0 => 'sna',
+      ),
+    ),
+    'application/x-spectrum-szx' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum SZX snapshot',
+      ),
+      'e' =>
+      array (
+        0 => 'szx',
+        1 => 'zx-state',
+      ),
+    ),
+    'application/x-spectrum-tap' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum TAP tape image',
+      ),
+      'e' =>
+      array (
+        0 => 'tap',
+      ),
+    ),
+    'application/x-spectrum-tzx' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum TZX tape image',
+      ),
+      'e' =>
+      array (
+        0 => 'tzx',
+      ),
+    ),
+    'application/x-spectrum-z80' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'ZX Spectrum Z80 snapshot',
+      ),
+      'e' =>
+      array (
+        0 => 'z80',
       ),
     ),
     'application/x-spss-por' =>
@@ -8773,6 +9296,18 @@ class DrupalMap extends AbstractMap {
         0 => 'sap',
       ),
     ),
+    'application/x-tic80-item' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'TIC-80 cartridge',
+        1 => 'TIC: TIny Computer',
+      ),
+      'e' =>
+      array (
+        0 => 'tic',
+      ),
+    ),
     'application/x-tiled-tmx' =>
     array (
       'desc' =>
@@ -8957,7 +9492,9 @@ class DrupalMap extends AbstractMap {
       ),
       'e' =>
       array (
-        0 => 'iso',
+        0 => 'rvz',
+        1 => 'wia',
+        2 => 'iso',
       ),
     ),
     'application/x-wii-wad' =>
@@ -9192,6 +9729,58 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'tar.zst',
         1 => 'tzst',
+      ),
+    ),
+    'application/x.sf3-archive' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Archive',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'ar.sf3',
+        1 => 'sf3',
+      ),
+    ),
+    'application/x.sf3-log' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Log File',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'log.sf3',
+        1 => 'sf3',
+      ),
+    ),
+    'application/x.sf3-table' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Table',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'tab.sf3',
+        1 => 'sf3',
+      ),
+    ),
+    'application/x.sf3-text' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Rich Text',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'txt.sf3',
+        1 => 'sf3',
       ),
     ),
     'application/xaml+xml' =>
@@ -9535,6 +10124,17 @@ class DrupalMap extends AbstractMap {
         0 => 'flac',
       ),
     ),
+    'audio/matroska' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Matroska audio',
+      ),
+      'e' =>
+      array (
+        0 => 'mka',
+      ),
+    ),
     'audio/midi' =>
     array (
       'a' =>
@@ -9847,6 +10447,22 @@ class DrupalMap extends AbstractMap {
         0 => 'weba',
       ),
     ),
+    'audio/x-669' =>
+    array (
+      'a' =>
+      array (
+        0 => 'audio/x-669-mod',
+      ),
+      'desc' =>
+      array (
+        0 => 'Composer 669 audio',
+      ),
+      'e' =>
+      array (
+        0 => '669',
+        1 => 'uni',
+      ),
+    ),
     'audio/x-aifc' =>
     array (
       'a' =>
@@ -9941,6 +10557,18 @@ class DrupalMap extends AbstractMap {
         0 => 'dsf',
       ),
     ),
+    'audio/x-dsp' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Dynamic Studio module audio',
+      ),
+      'e' =>
+      array (
+        0 => 'dsm',
+        1 => 'dsp',
+      ),
+    ),
     'audio/x-flac+ogg' =>
     array (
       'a' =>
@@ -10016,13 +10644,20 @@ class DrupalMap extends AbstractMap {
     ),
     'audio/x-matroska' =>
     array (
-      'desc' =>
-      array (
-        0 => 'Matroska audio',
-      ),
       'e' =>
       array (
         0 => 'mka',
+      ),
+    ),
+    'audio/x-med' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'OctaMED audio',
+      ),
+      'e' =>
+      array (
+        0 => 'med',
       ),
     ),
     'audio/x-minipsf' =>
@@ -10057,12 +10692,10 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'mod',
-        1 => 'ult',
-        2 => 'uni',
-        3 => 'm15',
-        4 => 'mtm',
-        5 => '669',
-        6 => 'med',
+        1 => 'm15',
+        2 => 'stk',
+        3 => 'nst',
+        4 => 'fst',
       ),
     ),
     'audio/x-mpegurl' =>
@@ -10127,6 +10760,21 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'wma',
+      ),
+    ),
+    'audio/x-mtm' =>
+    array (
+      'a' =>
+      array (
+        0 => 'audio/x-multitrack',
+      ),
+      'desc' =>
+      array (
+        0 => 'MultiTracker audio',
+      ),
+      'e' =>
+      array (
+        0 => 'mtm',
       ),
     ),
     'audio/x-musepack' =>
@@ -10295,6 +10943,21 @@ class DrupalMap extends AbstractMap {
         0 => 'tta',
       ),
     ),
+    'audio/x-ult' =>
+    array (
+      'a' =>
+      array (
+        0 => 'audio/x-multimate-mod',
+      ),
+      'desc' =>
+      array (
+        0 => 'UltraTracker audio',
+      ),
+      'e' =>
+      array (
+        0 => 'ult',
+      ),
+    ),
     'audio/x-voc' =>
     array (
       'desc' =>
@@ -10382,6 +11045,19 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'xmf',
+      ),
+    ),
+    'audio/x.sf3' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Audio',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'au.sf3',
+        1 => 'sf3',
       ),
     ),
     'audio/xm' =>
@@ -10886,6 +11562,17 @@ class DrupalMap extends AbstractMap {
         0 => 'astc',
       ),
     ),
+    'image/avci' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'AVC-encoded image encapsulated in HEIF',
+      ),
+      'e' =>
+      array (
+        0 => 'avci',
+      ),
+    ),
     'image/avif' =>
     array (
       'a' =>
@@ -10978,14 +11665,22 @@ class DrupalMap extends AbstractMap {
         0 => 'gif',
       ),
     ),
+    'image/heic' =>
+    array (
+      'e' =>
+      array (
+        0 => 'heic',
+      ),
+    ),
+    'image/heic-sequence' =>
+    array (
+      'e' =>
+      array (
+        0 => 'heics',
+      ),
+    ),
     'image/heif' =>
     array (
-      'a' =>
-      array (
-        0 => 'image/heic',
-        1 => 'image/heic-sequence',
-        2 => 'image/heif-sequence',
-      ),
       'desc' =>
       array (
         0 => 'HEIF image',
@@ -10993,9 +11688,16 @@ class DrupalMap extends AbstractMap {
       ),
       'e' =>
       array (
-        0 => 'heic',
-        1 => 'heif',
+        0 => 'heif',
+        1 => 'heic',
         2 => 'hif',
+      ),
+    ),
+    'image/heif-sequence' =>
+    array (
+      'e' =>
+      array (
+        0 => 'heifs',
       ),
     ),
     'image/hej2k' =>
@@ -11404,6 +12106,24 @@ class DrupalMap extends AbstractMap {
         0 => 'npx',
       ),
     ),
+    'image/vnd.radiance' =>
+    array (
+      'a' =>
+      array (
+        0 => 'image/x-hdr',
+      ),
+      'desc' =>
+      array (
+        0 => 'Radiance HDR image',
+      ),
+      'e' =>
+      array (
+        0 => 'hdr',
+        1 => 'pic',
+        2 => 'rgbe',
+        3 => 'xyze',
+      ),
+    ),
     'image/vnd.rn-realpix' =>
     array (
       'desc' =>
@@ -11515,6 +12235,19 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'ag',
+      ),
+    ),
+    'image/x-aseprite' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Aseprite image',
+        1 => 'ASE: Allegro Sprite Editor',
+      ),
+      'e' =>
+      array (
+        0 => 'ase',
+        1 => 'aseprite',
       ),
     ),
     'image/x-bzeps' =>
@@ -11642,6 +12375,17 @@ class DrupalMap extends AbstractMap {
         2 => 'epsf',
       ),
     ),
+    'image/x-epson-erf' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Epson ERF raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'erf',
+      ),
+    ),
     'image/x-exr' =>
     array (
       'desc' =>
@@ -11720,6 +12464,28 @@ class DrupalMap extends AbstractMap {
         0 => 'eps.gz',
         1 => 'epsi.gz',
         2 => 'epsf.gz',
+      ),
+    ),
+    'image/x-hasselblad-3fr' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Hasselblad 3FR raw image',
+      ),
+      'e' =>
+      array (
+        0 => '3fr',
+      ),
+    ),
+    'image/x-hasselblad-fff' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Hasselblad FFF raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'fff',
       ),
     ),
     'image/x-icns' =>
@@ -11832,6 +12598,17 @@ class DrupalMap extends AbstractMap {
         0 => 'kdc',
       ),
     ),
+    'image/x-leaf-mos' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Leaf MOS raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'mos',
+      ),
+    ),
     'image/x-lwo' =>
     array (
       'desc' =>
@@ -11864,6 +12641,28 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'pntg',
+      ),
+    ),
+    'image/x-mamiya-mef' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Mamiya MEF raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'mef',
+      ),
+    ),
+    'image/x-minolta-mdc' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Minolta MDC raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'mdc',
       ),
     ),
     'image/x-minolta-mrw' =>
@@ -11959,6 +12758,7 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'rw2',
+        1 => 'rwl',
       ),
     ),
     'image/x-pentax-pef' =>
@@ -11982,6 +12782,28 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'pfm',
+      ),
+    ),
+    'image/x-phaseone-iiq' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Phaseone IIQ raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'iiq',
+      ),
+    ),
+    'image/x-phm' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Portable HalfMap',
+      ),
+      'e' =>
+      array (
+        0 => 'phm',
       ),
     ),
     'image/x-photo-cd' =>
@@ -12093,6 +12915,17 @@ class DrupalMap extends AbstractMap {
         0 => 'rgb',
       ),
     ),
+    'image/x-samsung-srw' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Samsung SRW raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'srw',
+      ),
+    ),
     'image/x-sct' =>
     array (
       'desc' =>
@@ -12126,6 +12959,17 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'x3f',
+      ),
+    ),
+    'image/x-sinar-sti' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Sinar STI raw image',
+      ),
+      'e' =>
+      array (
+        0 => 'sti',
       ),
     ),
     'image/x-skencil' =>
@@ -12213,6 +13057,17 @@ class DrupalMap extends AbstractMap {
         4 => 'vst',
       ),
     ),
+    'image/x-tim' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'PlayStation graphics',
+      ),
+      'e' =>
+      array (
+        0 => 'tim',
+      ),
+    ),
     'image/x-win-bitmap' =>
     array (
       'desc' =>
@@ -12287,6 +13142,32 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'xwd',
+      ),
+    ),
+    'image/x.sf3' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Image',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'img.sf3',
+        1 => 'sf3',
+      ),
+    ),
+    'image/x.sf3-vector' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Vector Graphic',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'vec.sf3',
+        1 => 'sf3',
       ),
     ),
     'message/rfc822' =>
@@ -12471,6 +13352,32 @@ class DrupalMap extends AbstractMap {
         2 => 'vrm',
       ),
     ),
+    'model/x.sf3' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 3D Model',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'mod.sf3',
+        1 => 'sf3',
+      ),
+    ),
+    'model/x.sf3-physics' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SF3 Physics Model',
+        1 => 'SF3: Simple File Format Family',
+      ),
+      'e' =>
+      array (
+        0 => 'phys.sf3',
+        1 => 'sf3',
+      ),
+    ),
     'model/x3d+binary' =>
     array (
       'e' =>
@@ -12613,7 +13520,8 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'js',
         1 => 'mjs',
-        2 => 'jsm',
+        2 => 'cjs',
+        3 => 'jsm',
       ),
     ),
     'text/jscript.encode' =>
@@ -12723,6 +13631,10 @@ class DrupalMap extends AbstractMap {
     ),
     'text/scriptlet' =>
     array (
+      'desc' =>
+      array (
+        0 => 'Windows scriptlet',
+      ),
       'e' =>
       array (
         0 => 'sct',
@@ -12740,6 +13652,29 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'sgml',
         1 => 'sgm',
+      ),
+    ),
+    'text/slint' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Slint Language',
+      ),
+      'e' =>
+      array (
+        0 => 'slint',
+      ),
+    ),
+    'text/spdx' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'SPDX document',
+        1 => 'SPDX: Software Package Data Exchange',
+      ),
+      'e' =>
+      array (
+        0 => 'spdx',
       ),
     ),
     'text/tab-separated-values' =>
@@ -13009,6 +13944,21 @@ class DrupalMap extends AbstractMap {
         0 => 'ts',
       ),
     ),
+    'text/vnd.typst' =>
+    array (
+      'a' =>
+      array (
+        0 => 'text/x-typst',
+      ),
+      'desc' =>
+      array (
+        0 => 'Typst document',
+      ),
+      'e' =>
+      array (
+        0 => 'typ',
+      ),
+    ),
     'text/vnd.wap.wml' =>
     array (
       'desc' =>
@@ -13066,6 +14016,18 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 's',
         1 => 'asm',
+      ),
+    ),
+    'text/x-awk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'AWK script',
+        1 => 'AWK: [Alfred Vaino] Aho, [Peter Jay] Weinberger and [Brian Wilson] Kernighan [language]',
+      ),
+      'e' =>
+      array (
+        0 => 'awk',
       ),
     ),
     'text/x-basic' =>
@@ -13214,6 +14176,17 @@ class DrupalMap extends AbstractMap {
         0 => 'cr',
       ),
     ),
+    'text/x-csh' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'C shell script',
+      ),
+      'e' =>
+      array (
+        0 => 'csh',
+      ),
+    ),
     'text/x-csharp' =>
     array (
       'desc' =>
@@ -13302,6 +14275,17 @@ class DrupalMap extends AbstractMap {
         1 => 'dtsi',
       ),
     ),
+    'text/x-dockerfile' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Docker container build file',
+      ),
+      'e' =>
+      array (
+        0 => 'dockerfile',
+      ),
+    ),
     'text/x-dsl' =>
     array (
       'desc' =>
@@ -13385,6 +14369,18 @@ class DrupalMap extends AbstractMap {
         2 => 'f77',
         3 => 'f90',
         4 => 'f95',
+      ),
+    ),
+    'text/x-gawk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'GNU AWK script',
+        1 => 'GNU AWK: GNU\'s Not Unix[\'s] [Alfred Vaino] Aho, [Peter Jay] Weinberger and [Brian Wilson] Kernighan [language]',
+      ),
+      'e' =>
+      array (
+        0 => 'awk',
       ),
     ),
     'text/x-gcode-gx' =>
@@ -13769,6 +14765,28 @@ class DrupalMap extends AbstractMap {
         0 => 'reg',
       ),
     ),
+    'text/x-ms-visualstudio.project' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Visual Studio Project',
+      ),
+      'e' =>
+      array (
+        0 => 'dsp',
+      ),
+    ),
+    'text/x-ms-visualstudio.workspace' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Visual Studio Workspace',
+      ),
+      'e' =>
+      array (
+        0 => 'dsw',
+      ),
+    ),
     'text/x-mup' =>
     array (
       'desc' =>
@@ -13779,6 +14797,18 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'mup',
         1 => 'not',
+      ),
+    ),
+    'text/x-nawk' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'New (BWK) AWK script',
+        1 => 'New (BWK) AWK: New (Brian Wilson Kernighan) [Alfred Vaino] Aho, [Peter Jay] Weinberger and [Brian Wilson] Kernighan [language]',
+      ),
+      'e' =>
+      array (
+        0 => 'awk',
       ),
     ),
     'text/x-nfo' =>
@@ -13824,6 +14854,19 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 'nix',
+      ),
+    ),
+    'text/x-nsis' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'NSIS Script',
+        1 => 'NSIS: Nullsoft Scriptable Install System',
+      ),
+      'e' =>
+      array (
+        0 => 'nsi',
+        1 => 'nsh',
       ),
     ),
     'text/x-objc++src' =>
@@ -13884,11 +14927,27 @@ class DrupalMap extends AbstractMap {
         0 => 'ooc',
       ),
     ),
-    'text/x-opencl-src' =>
+    'text/x-opencl-c++src' =>
     array (
       'desc' =>
       array (
-        0 => 'OpenCL source code',
+        0 => 'C++ for OpenCL source code',
+        1 => 'OpenCL: Open Computing Language',
+      ),
+      'e' =>
+      array (
+        0 => 'clcpp',
+      ),
+    ),
+    'text/x-opencl-csrc' =>
+    array (
+      'a' =>
+      array (
+        0 => 'text/x-opencl-src',
+      ),
+      'desc' =>
+      array (
+        0 => 'OpenCL C source code',
         1 => 'OpenCL: Open Computing Language',
       ),
       'e' =>
@@ -14112,6 +15171,22 @@ class DrupalMap extends AbstractMap {
         0 => 'sfv',
       ),
     ),
+    'text/x-shellscript' =>
+    array (
+      'a' =>
+      array (
+        0 => 'application/x-shellscript',
+        1 => 'text/x-sh',
+      ),
+      'desc' =>
+      array (
+        0 => 'Shell script',
+      ),
+      'e' =>
+      array (
+        0 => 'sh',
+      ),
+    ),
     'text/x-ssa' =>
     array (
       'desc' =>
@@ -14123,6 +15198,17 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'ssa',
         1 => 'ass',
+      ),
+    ),
+    'text/x-ssh-public-key' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'OpenSSH public key',
+      ),
+      'e' =>
+      array (
+        0 => 'pub',
       ),
     ),
     'text/x-subviewer' =>
@@ -14200,18 +15286,6 @@ class DrupalMap extends AbstractMap {
         6 => 'latex',
       ),
     ),
-    'text/x-texinfo' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'TeXInfo document',
-      ),
-      'e' =>
-      array (
-        0 => 'texi',
-        1 => 'texinfo',
-      ),
-    ),
     'text/x-troff-me' =>
     array (
       'desc' =>
@@ -14265,17 +15339,6 @@ class DrupalMap extends AbstractMap {
       'e' =>
       array (
         0 => 't2t',
-      ),
-    ),
-    'text/x-typst' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'Typst document',
-      ),
-      'e' =>
-      array (
-        0 => 'typ',
       ),
     ),
     'text/x-uil' =>
@@ -14509,6 +15572,32 @@ class DrupalMap extends AbstractMap {
         1 => 'jpgm',
       ),
     ),
+    'video/matroska' =>
+    array (
+      'desc' =>
+      array (
+        0 => 'Matroska video',
+      ),
+      'e' =>
+      array (
+        0 => 'mkv',
+      ),
+    ),
+    'video/matroska-3d' =>
+    array (
+      'a' =>
+      array (
+        0 => 'video/x-matroska-3d',
+      ),
+      'desc' =>
+      array (
+        0 => 'Matroska 3D video',
+      ),
+      'e' =>
+      array (
+        0 => 'mk3d',
+      ),
+    ),
     'video/mj2' =>
     array (
       'desc' =>
@@ -14562,7 +15651,8 @@ class DrupalMap extends AbstractMap {
         3 => 'm4v',
         4 => 'f4v',
         5 => 'lrv',
-        6 => 'f4p',
+        6 => 'lrf',
+        7 => 'f4p',
       ),
     ),
     'video/mpeg' =>
@@ -14843,6 +15933,7 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'video/fli',
         1 => 'video/x-fli',
+        2 => 'video/x-flc',
       ),
       'desc' =>
       array (
@@ -14892,26 +15983,11 @@ class DrupalMap extends AbstractMap {
     ),
     'video/x-matroska' =>
     array (
-      'desc' =>
-      array (
-        0 => 'Matroska video',
-      ),
       'e' =>
       array (
         0 => 'mkv',
         1 => 'mk3d',
         2 => 'mks',
-      ),
-    ),
-    'video/x-matroska-3d' =>
-    array (
-      'desc' =>
-      array (
-        0 => 'Matroska 3D video',
-      ),
-      'e' =>
-      array (
-        0 => 'mk3d',
       ),
     ),
     'video/x-mjpeg' =>
@@ -15066,6 +16142,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-genesis-32x-rom',
       ),
     ),
+    386 =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-lx-executable',
+      ),
+    ),
     '3dml' =>
     array (
       't' =>
@@ -15086,6 +16169,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-nintendo-3ds-executable',
+      ),
+    ),
+    '3fr' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-hasselblad-3fr',
       ),
     ),
     '3g2' =>
@@ -15148,7 +16238,7 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'audio/x-mod',
+        0 => 'audio/x-669',
       ),
     ),
     '7z' =>
@@ -15163,6 +16253,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-7z-compressed',
+      ),
+    ),
+    '8o' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-chip8-octo-source',
       ),
     ),
     'a' =>
@@ -15449,6 +16546,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-alz',
       ),
     ),
+    'amf' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-amf',
+      ),
+    ),
     'ami' =>
     array (
       't' =>
@@ -15566,6 +16670,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.android.package-archive',
+        1 => 'application/x-alpine-package-keeper-package',
       ),
     ),
     'apng' =>
@@ -15580,6 +16685,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'text/cache-manifest',
+      ),
+    ),
+    'appdata.xml' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-freedesktop-appstream-component',
       ),
     ),
     'appimage' =>
@@ -15630,6 +16742,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-archive',
+      ),
+    ),
+    'ar.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x.sf3-archive',
       ),
     ),
     'arc' =>
@@ -15689,6 +16808,20 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'text/x-common-lisp',
+      ),
+    ),
+    'ase' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-aseprite',
+      ),
+    ),
+    'aseprite' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-aseprite',
       ),
     ),
     'asf' =>
@@ -15802,11 +16935,25 @@ class DrupalMap extends AbstractMap {
         0 => 'audio/basic',
       ),
     ),
+    'au.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x.sf3',
+      ),
+    ),
     'automount' =>
     array (
       't' =>
       array (
         0 => 'text/x-systemd-unit',
+      ),
+    ),
+    'avci' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/avci',
       ),
     ),
     'avf' =>
@@ -15857,7 +17004,9 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'application/x-awk',
+        0 => 'text/x-awk',
+        1 => 'text/x-gawk',
+        2 => 'text/x-nawk',
       ),
     ),
     'axa' =>
@@ -16096,6 +17245,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-bps-patch',
       ),
     ),
+    'br' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-brotli',
+      ),
+    ),
     'brk' =>
     array (
       't' =>
@@ -16115,6 +17271,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-bsdiff',
+      ),
+    ),
+    'bst' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/buildstream+yaml',
       ),
     ),
     'btif' =>
@@ -16142,7 +17305,7 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'application/x-bzip3',
+        0 => 'application/vnd.bzip3',
       ),
     ),
     'c' =>
@@ -16258,6 +17421,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.curl.car',
+        1 => 'application/vnd.ipld.car',
       ),
     ),
     'cascii' =>
@@ -16453,6 +17617,20 @@ class DrupalMap extends AbstractMap {
         0 => 'chemical/x-cdx',
       ),
     ),
+    'cdx.json' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.cyclonedx+json',
+      ),
+    ),
+    'cdx.xml' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.cyclonedx+xml',
+      ),
+    ),
     'cdxml' =>
     array (
       't' =>
@@ -16517,6 +17695,13 @@ class DrupalMap extends AbstractMap {
         0 => 'image/cgm',
       ),
     ),
+    'ch8' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-chip8-program',
+      ),
+    ),
     'chat' =>
     array (
       't' =>
@@ -16568,11 +17753,18 @@ class DrupalMap extends AbstractMap {
         0 => 'application/vnd.ms-artgalry',
       ),
     ),
+    'cjs' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/javascript',
+      ),
+    ),
     'cl' =>
     array (
       't' =>
       array (
-        0 => 'text/x-opencl-src',
+        0 => 'text/x-opencl-csrc',
       ),
     ),
     'cla' =>
@@ -16588,6 +17780,13 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'application/java-vm',
         1 => 'application/x-java',
+      ),
+    ),
+    'clcpp' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-opencl-c++src',
       ),
     ),
     'clkk' =>
@@ -16824,6 +18023,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-x509-ca-cert',
+        1 => 'application/x-commodore-crt',
       ),
     ),
     'crw' =>
@@ -16925,6 +18125,13 @@ class DrupalMap extends AbstractMap {
         0 => 'chemical/x-cactvs-binary',
       ),
     ),
+    'cts' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/typescript',
+      ),
+    ),
     'ctx' =>
     array (
       't' =>
@@ -17007,6 +18214,56 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'text/x-dsrc',
+      ),
+    ),
+    'd40' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-d80',
+      ),
+    ),
+    'd64' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-d64-disk',
+      ),
+    ),
+    'd71' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-d71-disk',
+      ),
+    ),
+    'd80' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-d80-disk',
+        1 => 'application/x-spectrum-d80',
+      ),
+    ),
+    'd81' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-d81-disk',
+      ),
+    ),
+    'd82' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-d82-disk',
+      ),
+    ),
+    'd90' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-d90-disk',
       ),
     ),
     'dae' =>
@@ -17293,8 +18550,9 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'application/x-msdos-program',
         1 => 'application/x-msdownload',
-        2 => 'application/x-ms-ne-executable',
-        3 => 'application/vnd.microsoft.portable-executable',
+        2 => 'application/x-lx-executable',
+        3 => 'application/x-ms-ne-executable',
+        4 => 'application/vnd.microsoft.portable-executable',
       ),
     ),
     'dmg' =>
@@ -17345,6 +18603,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/docbook+xml',
+      ),
+    ),
+    'dockerfile' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-dockerfile',
       ),
     ),
     'docm' =>
@@ -17435,6 +18700,13 @@ class DrupalMap extends AbstractMap {
         0 => 'audio/x-dsf',
       ),
     ),
+    'dsk' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-dsk',
+      ),
+    ),
     'dsl' =>
     array (
       't' =>
@@ -17442,11 +18714,33 @@ class DrupalMap extends AbstractMap {
         0 => 'text/x-dsl',
       ),
     ),
+    'dsm' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-dsp',
+      ),
+    ),
+    'dsp' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-dsp',
+        1 => 'text/x-ms-visualstudio.project',
+      ),
+    ),
     'dssc' =>
     array (
       't' =>
       array (
         0 => 'application/dssc+der',
+      ),
+    ),
+    'dsw' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-ms-visualstudio.workspace',
       ),
     ),
     'dtb' =>
@@ -17817,6 +19111,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/epub+zip',
       ),
     ),
+    'erf' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-epson-erf',
+      ),
+    ),
     'eris' =>
     array (
       't' =>
@@ -17915,8 +19216,9 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-msdos-program',
         1 => 'application/x-msdownload',
         2 => 'application/x-dosexec',
-        3 => 'application/x-ms-ne-executable',
-        4 => 'application/vnd.microsoft.portable-executable',
+        3 => 'application/x-lx-executable',
+        4 => 'application/x-ms-ne-executable',
+        5 => 'application/vnd.microsoft.portable-executable',
       ),
     ),
     'exi' =>
@@ -18129,6 +19431,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'text/x-gherkin',
+      ),
+    ),
+    'fff' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-hasselblad-fff',
       ),
     ),
     'fg5' =>
@@ -18386,6 +19695,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'image/vnd.fst',
+        1 => 'audio/x-mod',
       ),
     ),
     'ftc' =>
@@ -18463,6 +19773,20 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.geospace',
+      ),
+    ),
+    'g64' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-g64-disk',
+      ),
+    ),
+    'g71' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-g71-disk',
       ),
     ),
     'gac' =>
@@ -19111,6 +20435,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/vnd.hal+xml',
       ),
     ),
+    'har' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/har+json',
+      ),
+    ),
     'hbci' =>
     array (
       't' =>
@@ -19123,6 +20454,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-hdf',
+        1 => 'application/x-spectrum-hdf',
       ),
     ),
     'hdf4' =>
@@ -19146,11 +20478,26 @@ class DrupalMap extends AbstractMap {
         0 => 'image/jxr',
       ),
     ),
+    'hdr' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/vnd.radiance',
+      ),
+    ),
     'heic' =>
     array (
       't' =>
       array (
-        0 => 'image/heif',
+        0 => 'image/heic',
+        1 => 'image/heif',
+      ),
+    ),
+    'heics' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/heic-sequence',
       ),
     ),
     'heif' =>
@@ -19158,6 +20505,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'image/heif',
+      ),
+    ),
+    'heifs' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/heif-sequence',
       ),
     ),
     'hej2' =>
@@ -19491,6 +20845,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-iphone',
       ),
     ),
+    'iiq' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-phaseone-iiq',
+      ),
+    ),
     'ilbm' =>
     array (
       't' =>
@@ -19510,6 +20871,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.efi.img',
+      ),
+    ),
+    'img.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x.sf3',
       ),
     ),
     'img.xz' =>
@@ -20447,6 +21815,13 @@ class DrupalMap extends AbstractMap {
         1 => 'text/x-log',
       ),
     ),
+    'log.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x.sf3-log',
+      ),
+    ),
     'lostxml' =>
     array (
       't' =>
@@ -20459,7 +21834,8 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/octet-stream',
-        1 => 'application/x-sony-bbeb',
+        1 => 'video/mp4',
+        2 => 'application/x-sony-bbeb',
       ),
     ),
     'lrm' =>
@@ -20921,11 +22297,25 @@ class DrupalMap extends AbstractMap {
         2 => 'application/vnd.ms-access',
       ),
     ),
+    'mdc' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-minolta-mdc',
+      ),
+    ),
     'mdi' =>
     array (
       't' =>
       array (
         0 => 'image/vnd.ms-modi',
+      ),
+    ),
+    'mdr' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-mdr',
       ),
     ),
     'mdx' =>
@@ -20948,7 +22338,14 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'audio/x-mod',
+        0 => 'audio/x-med',
+      ),
+    ),
+    'mef' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-mamiya-mef',
       ),
     ),
     'mesh' =>
@@ -20963,6 +22360,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/metalink4+xml',
+      ),
+    ),
+    'metainfo.xml' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-freedesktop-appstream-component',
       ),
     ),
     'metalink' =>
@@ -20999,6 +22403,13 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'application/vnd.osgeo.mapguide.package',
         1 => 'application/x-magicpoint',
+      ),
+    ),
+    'mgt' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-mgt',
       ),
     ),
     'mgz' =>
@@ -21112,7 +22523,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'video/x-matroska',
-        1 => 'video/x-matroska-3d',
+        1 => 'video/matroska-3d',
       ),
     ),
     'mka' =>
@@ -21120,6 +22531,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'audio/x-matroska',
+        1 => 'audio/matroska',
       ),
     ),
     'mkd' =>
@@ -21141,6 +22553,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'video/x-matroska',
+        1 => 'video/matroska',
       ),
     ),
     'ml' =>
@@ -21261,6 +22674,13 @@ class DrupalMap extends AbstractMap {
         1 => 'audio/x-mod',
       ),
     ),
+    'mod.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'model/x.sf3',
+      ),
+    ),
     'mods' =>
     array (
       't' =>
@@ -21315,6 +22735,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'chemical/x-mopac-input',
+      ),
+    ),
+    'mos' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-leaf-mos',
       ),
     ),
     'mount' =>
@@ -21680,7 +23107,7 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'audio/x-mod',
+        0 => 'audio/x-mtm',
       ),
     ),
     'mts' =>
@@ -21688,6 +23115,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'video/mp2t',
+        1 => 'application/typescript',
       ),
     ),
     'mup' =>
@@ -21821,7 +23249,7 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'application/x-nintendo-ds-rom',
+        0 => 'application/vnd.nintendo.nitro.rom',
       ),
     ),
     'nef' =>
@@ -21957,6 +23385,13 @@ class DrupalMap extends AbstractMap {
         0 => 'image/vnd.net-fpx',
       ),
     ),
+    'nrg' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-nrg',
+      ),
+    ),
     'nrw' =>
     array (
       't' =>
@@ -21977,6 +23412,27 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.lotus-notes',
+      ),
+    ),
+    'nsh' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-nsis',
+      ),
+    ),
+    'nsi' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-nsis',
+      ),
+    ),
+    'nst' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-mod',
       ),
     ),
     'nsv' =>
@@ -22019,6 +23475,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-nwc',
+      ),
+    ),
+    'nx' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-lowresnx-program',
       ),
     ),
     'nzb' =>
@@ -22515,6 +23978,14 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/pkcs8',
+        1 => 'application/x-pico8-source',
+      ),
+    ),
+    'p8.rom' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-pico8-rom',
       ),
     ),
     'p8e' =>
@@ -22852,6 +24323,13 @@ class DrupalMap extends AbstractMap {
         2 => 'application/pgp-keys',
       ),
     ),
+    'phm' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-phm',
+      ),
+    ),
     'php' =>
     array (
       't' =>
@@ -22915,11 +24393,19 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-httpd-php',
       ),
     ),
+    'phys.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'model/x.sf3-physics',
+      ),
+    ),
     'pic' =>
     array (
       't' =>
       array (
         0 => 'image/x-pict',
+        1 => 'image/vnd.radiance',
       ),
     ),
     'pict' =>
@@ -22977,6 +24463,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.apple.pkpass',
+      ),
+    ),
+    'pkpasses' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.apple.pkpasses',
       ),
     ),
     'pkr' =>
@@ -23345,6 +24838,7 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'application/x-mspublisher',
         1 => 'application/vnd.ms-publisher',
+        2 => 'text/x-ssh-public-key',
       ),
     ),
     'pvb' =>
@@ -23468,6 +24962,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'text/x-cython',
+      ),
+    ),
+    'pzx' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-pzx',
       ),
     ),
     'qam' =>
@@ -23812,6 +25313,13 @@ class DrupalMap extends AbstractMap {
         0 => 'text/x-reject',
       ),
     ),
+    'releases.xml' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-freedesktop-appstream-releases',
+      ),
+    ),
     'rep' =>
     array (
       't' =>
@@ -23832,6 +25340,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'image/x-rgb',
+      ),
+    ),
+    'rgbe' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/vnd.radiance',
       ),
     ),
     'rhtml' =>
@@ -24093,7 +25608,22 @@ class DrupalMap extends AbstractMap {
         0 => 'video/vnd.rn-realvideo',
       ),
     ),
+    'rvz' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-wii-rom',
+        1 => 'application/x-gamecube-rom',
+      ),
+    ),
     'rw2' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-panasonic-rw2',
+      ),
+    ),
+    'rwl' =>
     array (
       't' =>
       array (
@@ -24112,6 +25642,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-rzip',
+      ),
+    ),
+    'rzx' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-rzx',
       ),
     ),
     's' =>
@@ -24193,11 +25730,25 @@ class DrupalMap extends AbstractMap {
         1 => 'text/x-scala',
       ),
     ),
+    'sc8' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-chip8-program',
+      ),
+    ),
     'scala' =>
     array (
       't' =>
       array (
         0 => 'text/x-scala',
+      ),
+    ),
+    'scap' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-pcapng',
       ),
     ),
     'scd' =>
@@ -24428,6 +25979,21 @@ class DrupalMap extends AbstractMap {
         0 => 'application/set-registration-initiation',
       ),
     ),
+    'sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x.sf3-archive',
+        1 => 'audio/x.sf3',
+        2 => 'image/x.sf3',
+        3 => 'application/x.sf3-log',
+        4 => 'model/x.sf3',
+        5 => 'model/x.sf3-physics',
+        6 => 'application/x.sf3-table',
+        7 => 'application/x.sf3-text',
+        8 => 'image/x.sf3-vector',
+      ),
+    ),
     'sfc' =>
     array (
       't' =>
@@ -24521,7 +26087,7 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'text/x-sh',
         1 => 'application/x-sh',
-        2 => 'application/x-shellscript',
+        2 => 'text/x-shellscript',
       ),
     ),
     'shape' =>
@@ -24720,6 +26286,13 @@ class DrupalMap extends AbstractMap {
         0 => 'text/x-systemd-unit',
       ),
     ),
+    'slint' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/slint',
+      ),
+    ),
     'slk' =>
     array (
       't' =>
@@ -24732,6 +26305,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.epson.salt',
+        1 => 'application/x-spectrum-slt',
       ),
     ),
     'sm' =>
@@ -24823,6 +26397,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/vnd.stepmania.package',
       ),
     ),
+    'sna' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-sna',
+      ),
+    ),
     'snap' =>
     array (
       't' =>
@@ -24872,6 +26453,20 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-font-speedo',
+      ),
+    ),
+    'spdx' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/spdx',
+      ),
+    ),
+    'spdx.json' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/spdx+json',
       ),
     ),
     'spec' =>
@@ -24949,6 +26544,13 @@ class DrupalMap extends AbstractMap {
         1 => 'application/sql',
       ),
     ),
+    'sqlite' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.sqlite3',
+      ),
+    ),
     'sqlite2' =>
     array (
       't' =>
@@ -25017,6 +26619,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/sru+xml',
+      ),
+    ),
+    'srw' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-samsung-srw',
       ),
     ),
     'srx' =>
@@ -25108,6 +26717,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/vnd.sun.xml.impress.template',
+        1 => 'image/x-sinar-sti',
       ),
     ),
     'stk' =>
@@ -25115,6 +26725,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/hyperstudio',
+        1 => 'audio/x-mod',
       ),
     ),
     'stl' =>
@@ -25360,7 +26971,15 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'application/vnd.microsoft.portable-executable',
+        0 => 'application/x-lx-executable',
+        1 => 'application/vnd.microsoft.portable-executable',
+      ),
+    ),
+    'szx' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-szx',
       ),
     ),
     't' =>
@@ -25386,6 +27005,20 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-t3vm-image',
       ),
     ),
+    't64' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-tape',
+      ),
+    ),
+    'tab.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x.sf3-table',
+      ),
+    ),
     'taglet' =>
     array (
       't' =>
@@ -25407,11 +27040,26 @@ class DrupalMap extends AbstractMap {
         0 => 'application/vnd.tao.intent-module-archive',
       ),
     ),
+    'tap' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-tape',
+        1 => 'application/x-spectrum-tap',
+      ),
+    ),
     'tar' =>
     array (
       't' =>
       array (
         0 => 'application/x-tar',
+      ),
+    ),
+    'tar.br' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-brotli-compressed-tar',
       ),
     ),
     'tar.bz' =>
@@ -25528,6 +27176,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-bzip2-compressed-tar',
       ),
     ),
+    'tbr' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-brotli-compressed-tar',
+      ),
+    ),
     'tbz' =>
     array (
       't' =>
@@ -25598,7 +27253,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-texinfo',
-        1 => 'text/x-texinfo',
+        1 => 'application/texinfo',
       ),
     ),
     'texinfo' =>
@@ -25606,7 +27261,7 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-texinfo',
-        1 => 'text/x-texinfo',
+        1 => 'application/texinfo',
       ),
     ),
     'text' =>
@@ -25674,6 +27329,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/vnd.ms-officetheme',
       ),
     ),
+    'tic' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-tic80-item',
+      ),
+    ),
     'tif' =>
     array (
       't' =>
@@ -25686,6 +27348,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'image/tiff',
+      ),
+    ),
+    'tim' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x-tim',
       ),
     ),
     'timer' =>
@@ -25843,7 +27512,8 @@ class DrupalMap extends AbstractMap {
       array (
         0 => 'text/texmacs',
         1 => 'video/mp2t',
-        2 => 'text/vnd.trolltech.linguist',
+        2 => 'application/typescript',
+        3 => 'text/vnd.trolltech.linguist',
       ),
     ),
     'tscn' =>
@@ -25958,6 +27628,13 @@ class DrupalMap extends AbstractMap {
         0 => 'text/plain',
       ),
     ),
+    'txt.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x.sf3-text',
+      ),
+    ),
     'txz' =>
     array (
       't' =>
@@ -25969,7 +27646,7 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'text/x-typst',
+        0 => 'text/vnd.typst',
       ),
     ),
     'tzo' =>
@@ -25984,6 +27661,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-zstd-compressed-tar',
+      ),
+    ),
+    'tzx' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-tzx',
       ),
     ),
     'u32' =>
@@ -26048,7 +27732,7 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'audio/x-mod',
+        0 => 'audio/x-ult',
       ),
     ),
     'ulx' =>
@@ -26076,7 +27760,7 @@ class DrupalMap extends AbstractMap {
     array (
       't' =>
       array (
-        0 => 'audio/x-mod',
+        0 => 'audio/x-669',
       ),
     ),
     'unif' =>
@@ -26474,6 +28158,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-vdi-disk',
       ),
     ),
+    'vec.sf3' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/x.sf3-vector',
+      ),
+    ),
     'vhd' =>
     array (
       't' =>
@@ -26690,6 +28381,13 @@ class DrupalMap extends AbstractMap {
         0 => 'model/vnd.vtu',
       ),
     ),
+    'vxd' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-lx-executable',
+      ),
+    ),
     'vxml' =>
     array (
       't' =>
@@ -26832,6 +28530,14 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/widget',
+      ),
+    ),
+    'wia' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-wii-rom',
+        1 => 'application/x-gamecube-rom',
       ),
     ),
     'wim' =>
@@ -27207,6 +28913,13 @@ class DrupalMap extends AbstractMap {
         0 => 'image/x-sigma-x3f',
       ),
     ),
+    'x64' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-commodore-x64-disk',
+      ),
+    ),
     'xac' =>
     array (
       't' =>
@@ -27575,6 +29288,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/vnd.olpc-sugar',
       ),
     ),
+    'xo8' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-chip8-program',
+      ),
+    ),
     'xop' =>
     array (
       't' =>
@@ -27716,6 +29436,13 @@ class DrupalMap extends AbstractMap {
         0 => 'chemical/x-xyz',
       ),
     ),
+    'xyze' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/vnd.radiance',
+      ),
+    ),
     'xz' =>
     array (
       't' =>
@@ -27828,6 +29555,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/x-zmachine',
       ),
     ),
+    'z80' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-z80',
+      ),
+    ),
     'zabw' =>
     array (
       't' =>
@@ -27919,6 +29653,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/zstd',
       ),
     ),
+    'zx-state' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-spectrum-szx',
+      ),
+    ),
     'zz' =>
     array (
       't' =>
@@ -27959,6 +29700,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-bat',
+      ),
+    ),
+    'application/brotli' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-brotli',
       ),
     ),
     'application/bzip2' =>
@@ -28392,6 +30140,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/x-bzip2-compressed-tar',
+      ),
+    ),
+    'application/x-bzip3' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.bzip3',
       ),
     ),
     'application/x-cab' =>
@@ -28880,6 +30635,13 @@ class DrupalMap extends AbstractMap {
         0 => 'application/msword',
       ),
     ),
+    'application/x-nintendo-ds-rom' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/vnd.nintendo.nitro.rom',
+      ),
+    ),
     'application/x-nx-xci' =>
     array (
       't' =>
@@ -29028,6 +30790,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/sdp',
+      ),
+    ),
+    'application/x-shellscript' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-shellscript',
       ),
     ),
     'application/x-shockwave-flash' =>
@@ -29438,6 +31207,13 @@ class DrupalMap extends AbstractMap {
         0 => 'audio/x-ms-wma',
       ),
     ),
+    'audio/x-669-mod' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-669',
+      ),
+    ),
     'audio/x-aac' =>
     array (
       't' =>
@@ -29548,6 +31324,20 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'audio/mpeg',
+      ),
+    ),
+    'audio/x-multimate-mod' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-ult',
+      ),
+    ),
+    'audio/x-multitrack' =>
+    array (
+      't' =>
+      array (
+        0 => 'audio/x-mtm',
       ),
     ),
     'audio/x-ogg' =>
@@ -29680,27 +31470,6 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'application/fits',
-      ),
-    ),
-    'image/heic' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/heif',
-      ),
-    ),
-    'image/heic-sequence' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/heif',
-      ),
-    ),
-    'image/heif-sequence' =>
-    array (
-      't' =>
-      array (
-        0 => 'image/heif',
       ),
     ),
     'image/ico' =>
@@ -29849,6 +31618,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'image/vnd.fpx',
+      ),
+    ),
+    'image/x-hdr' =>
+    array (
+      't' =>
+      array (
+        0 => 'image/vnd.radiance',
       ),
     ),
     'image/x-icb' =>
@@ -30101,17 +31877,6 @@ class DrupalMap extends AbstractMap {
         0 => 'text/csv',
       ),
     ),
-    'text/x-csh' =>
-    array (
-      'e' =>
-      array (
-        0 => 'csh',
-      ),
-      't' =>
-      array (
-        0 => 'application/x-csh',
-      ),
-    ),
     'text/x-csv' =>
     array (
       't' =>
@@ -30166,7 +31931,7 @@ class DrupalMap extends AbstractMap {
         0 => 'text/markdown',
       ),
     ),
-    'text/x-nu' =>
+    'text/x-nushell' =>
     array (
       't' =>
       array (
@@ -30178,6 +31943,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'text/x-matlab',
+      ),
+    ),
+    'text/x-opencl-src' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/x-opencl-csrc',
       ),
     ),
     'text/x-opml' =>
@@ -30213,6 +31985,13 @@ class DrupalMap extends AbstractMap {
         0 => 'text/x-gettext-translation-template',
       ),
     ),
+    'text/x-ruby' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/x-ruby',
+      ),
+    ),
     'text/x-sh' =>
     array (
       'e' =>
@@ -30221,7 +32000,7 @@ class DrupalMap extends AbstractMap {
       ),
       't' =>
       array (
-        0 => 'application/x-shellscript',
+        0 => 'text/x-shellscript',
       ),
     ),
     'text/x-sql' =>
@@ -30243,11 +32022,25 @@ class DrupalMap extends AbstractMap {
         0 => 'text/tcl',
       ),
     ),
+    'text/x-texinfo' =>
+    array (
+      't' =>
+      array (
+        0 => 'application/texinfo',
+      ),
+    ),
     'text/x-troff' =>
     array (
       't' =>
       array (
         0 => 'text/troff',
+      ),
+    ),
+    'text/x-typst' =>
+    array (
+      't' =>
+      array (
+        0 => 'text/vnd.typst',
       ),
     ),
     'text/x-vcalendar' =>
@@ -30395,6 +32188,13 @@ class DrupalMap extends AbstractMap {
         0 => 'video/vnd.avi',
       ),
     ),
+    'video/x-flc' =>
+    array (
+      't' =>
+      array (
+        0 => 'video/x-flic',
+      ),
+    ),
     'video/x-fli' =>
     array (
       't' =>
@@ -30411,6 +32211,13 @@ class DrupalMap extends AbstractMap {
       't' =>
       array (
         0 => 'video/mp4',
+      ),
+    ),
+    'video/x-matroska-3d' =>
+    array (
+      't' =>
+      array (
+        0 => 'video/matroska-3d',
       ),
     ),
     'video/x-mpeg' =>
