@@ -35,6 +35,7 @@ dependencies:
     - link
     - search_api
     - text
+    - text_with_summary
     - user
     - video_embed_field
 id: explore

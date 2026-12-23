@@ -4,20 +4,21 @@ namespace Drupal\geocoder_address\Plugin\Geocoder\Field;
 
 use Drupal\Core\Field\FieldConfigInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\geocoder_field\Attribute\GeocoderField;
 use Drupal\geocoder_field\Plugin\Geocoder\Field\DefaultField;
 
 /**
  * Provides a Geocoder Address field plugin.
- *
- * @GeocoderField(
- *   id = "address_field",
- *   label = @Translation("Address field plugin"),
- *   field_types = {
- *     "address",
- *     "address_country"
- *   }
- * )
  */
+#[GeocoderField(
+  id: 'address_field',
+  label: new TranslatableMarkup('Address field plugin'),
+  field_types: [
+    'address',
+    'address_country',
+  ],
+)]
 class AddressField extends DefaultField {
 
   /**

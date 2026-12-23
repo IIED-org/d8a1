@@ -2,16 +2,16 @@
 
 namespace Drupal\geocoder\Plugin\Geocoder\Formatter;
 
+use Drupal\geocoder\Attribute\GeocoderFormatter;
 use Geocoder\Location;
 
 /**
  * Provides a Default Formatted Address plugin.
- *
- * @GeocoderFormatter(
- *   id = "default_formatted_address",
- *   name = "Default Formatted Address"
- * )
  */
+#[GeocoderFormatter(
+  id: 'default_formatted_address',
+  name: 'Default Formatted Address',
+)]
 class FormattedAddress extends FormatterBase {
 
   /**

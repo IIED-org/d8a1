@@ -6,21 +6,21 @@ use Drupal\Core\File\FileSystemInterface;
 use Drupal\Core\Locale\CountryManagerInterface;
 use Drupal\Core\Logger\LoggerChannelTrait;
 use Drupal\file\Entity\File as FileEntity;
+use Drupal\geocoder_field\Attribute\GeocoderPreprocessor;
 use Drupal\geocoder_field\PreprocessorBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a geocoder preprocessor plugin for file fields.
- *
- * @GeocoderPreprocessor(
- *   id = "file",
- *   name = "File",
- *   field_types = {
- *     "file",
- *     "image"
- *   }
- * )
  */
+#[GeocoderPreprocessor(
+  id: 'file',
+  name: 'File',
+  field_types: [
+    'file',
+    'image',
+  ],
+)]
 class File extends PreprocessorBase {
 
   use LoggerChannelTrait;
@@ -53,6 +53,9 @@ class File extends PreprocessorBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(

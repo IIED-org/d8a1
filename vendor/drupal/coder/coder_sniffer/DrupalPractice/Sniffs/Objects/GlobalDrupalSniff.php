@@ -51,9 +51,8 @@ class GlobalDrupalSniff implements Sniff
      */
     public function register()
     {
-        return [T_STRING];
-
-    }//end register()
+        return [T_NAME_FULLY_QUALIFIED];
+    }
 
 
     /**
@@ -71,7 +70,7 @@ class GlobalDrupalSniff implements Sniff
 
         // We are only interested in Drupal:: static method calls, not in the global
         // scope.
-        if ($tokens[$stackPtr]['content'] !== 'Drupal'
+        if ($tokens[$stackPtr]['content'] !== '\Drupal'
             || $tokens[($stackPtr + 1)]['code'] !== T_DOUBLE_COLON
             || isset($tokens[($stackPtr + 2)]) === false
             || $tokens[($stackPtr + 2)]['code'] !== T_STRING
@@ -107,8 +106,5 @@ class GlobalDrupalSniff implements Sniff
 
         $warning = '\Drupal calls should be avoided in classes, use dependency injection instead';
         $phpcsFile->addWarning($warning, $stackPtr, 'GlobalDrupal');
-
-    }//end process()
-
-
-}//end class
+    }
+}

@@ -31,8 +31,7 @@ class OptionsTSniff implements Sniff
     public function register()
     {
         return [T_CONSTANT_ENCAPSED_STRING];
-
-    }//end register()
+    }
 
 
     /**
@@ -127,15 +126,11 @@ class OptionsTSniff implements Sniff
                 $afterValue = $phpcsFile->findNext(T_WHITESPACE, ($arrayValue + 1), $statementEnd, true);
                 if ($tokens[$afterValue]['code'] === T_COMMA || $tokens[$afterValue]['code'] === T_CLOSE_PARENTHESIS) {
                     $warning = '#options values usually have to run through t() for translation';
-                    // cspell:ignore TforValue
-                    $phpcsFile->addWarning($warning, $arrayValue, 'TforValue');
+                    $phpcsFile->addWarning($warning, $arrayValue, 'OptionsValue');
                 }
             }
 
             $arrow = $phpcsFile->findNext(T_DOUBLE_ARROW, ($arrow + 1), $statementEnd, false, null, true);
         }//end while
-
-    }//end process()
-
-
-}//end class
+    }
+}

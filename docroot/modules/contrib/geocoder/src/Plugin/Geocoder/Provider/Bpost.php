@@ -2,16 +2,16 @@
 
 namespace Drupal\geocoder\Plugin\Geocoder\Provider;
 
+use Drupal\geocoder\Attribute\GeocoderProvider;
 use Drupal\geocoder\ConfigurableProviderUsingHandlerWithAdapterBase;
 
 /**
  * Provides a BPost geocoder provider plugin.
- *
- * @GeocoderProvider(
- *   id = "bpost",
- *   name = "bpost",
- *   handler = "\Geocoder\Provider\bpost\bpost",
- *   arguments = {}
- * )
  */
+#[GeocoderProvider(
+  id: 'bpost',
+  name: 'bpost',
+  handler: '\Geocoder\Provider\bpost\bpost',
+  arguments: [],
+)]
 class Bpost extends ConfigurableProviderUsingHandlerWithAdapterBase {}

@@ -2,6 +2,7 @@
 
 namespace Drupal\geocoder_geofield\Plugin\Geocoder\Dumper;
 
+use Drupal\geocoder\Attribute\GeocoderDumper;
 use Drupal\geocoder\Plugin\Geocoder\Dumper\GeoJson;
 use Drupal\geofield\GeoPHP\GeoPHPInterface;
 use Geocoder\Location;
@@ -9,13 +10,12 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a Geometry geocoder dumper plugin.
- *
- * @GeocoderDumper(
- *   id = "geometry",
- *   name = "Geometry",
- *   handler = "\Geocoder\Dumper\GeoJson"
- * )
  */
+#[GeocoderDumper(
+  id: 'geometry',
+  name: 'Geometry',
+  handler: '\Geocoder\Dumper\GeoJson',
+)]
 class Geometry extends GeoJson {
 
   /**
@@ -44,6 +44,9 @@ class Geometry extends GeoJson {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -56,6 +59,9 @@ class Geometry extends GeoJson {
 
   /**
    * {@inheritdoc}
+   *
+   * @return string
+   *   The dumped location.
    */
   public function dump(Location $location) {
     return json_encode($this->geophp->load(parent::dump($location), 'json'));

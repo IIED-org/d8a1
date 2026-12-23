@@ -2,23 +2,24 @@
 
 namespace Drupal\geocoder_field\Plugin\Field\FieldFormatter;
 
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\geocoder_field\Plugin\Field\GeocodeFormatterBase;
 
 /**
  * Plugin implementation of the Geocode formatter.
- *
- * @FieldFormatter(
- *   id = "geocoder_geocode_formatter",
- *   label = @Translation("Geocode"),
- *   field_types = {
- *     "string",
- *     "string_long",
- *     "text",
- *     "text_long",
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'geocoder_geocode_formatter',
+  label: new TranslatableMarkup('Geocode'),
+  field_types: [
+    'string',
+    'string_long',
+    'text',
+    'text_long',
+  ],
+)]
 class GeocodeFormatter extends GeocodeFormatterBase {
 
   /**
@@ -36,6 +37,9 @@ class GeocodeFormatter extends GeocodeFormatterBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The settings form elements.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
     $element = parent::settingsForm($form, $form_state);

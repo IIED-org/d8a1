@@ -13,7 +13,8 @@ use Drupal\Core\StringTranslation\StringTranslationTrait;
 use Drupal\Core\StringTranslation\TranslationInterface;
 use Drupal\Core\Url;
 use Drupal\Core\Utility\LinkGeneratorInterface;
-use Drupal\geocoder\Annotation\GeocoderProvider;
+use Drupal\geocoder\Annotation\GeocoderProvider as GeocoderProviderAnnotation;
+use Drupal\geocoder\Attribute\GeocoderProvider;
 
 /**
  * Provides a plugin manager for geocoder providers.
@@ -81,7 +82,7 @@ class ProviderPluginManager extends GeocoderPluginManagerBase {
     EntityTypeManagerInterface $entity_type_manager,
     MessengerInterface $messenger,
   ) {
-    parent::__construct('Plugin/Geocoder/Provider', $namespaces, $module_handler, ProviderInterface::class, GeocoderProvider::class);
+    parent::__construct('Plugin/Geocoder/Provider', $namespaces, $module_handler, ProviderInterface::class, GeocoderProvider::class, GeocoderProviderAnnotation::class);
     $this->alterInfo('geocoder_provider_info');
     $this->setCacheBackend($cache_backend, 'geocoder_provider_plugins');
 
@@ -225,7 +226,7 @@ class ProviderPluginManager extends GeocoderPluginManagerBase {
 
       return array_merge($provider, [
         'checked' => $checked,
-        'weight' => $checked ? $weight : 0,
+        'weight' => $checked ? array_search($provider_entity->getOriginalId(), $enabled_provider_ids) - 100 : 0,
         'arguments' => $provider_entity->isConfigurable() ? Yaml::encode($provider_entity->get('configuration')) : (string) $this->t("This plugin doesn't accept arguments."),
       ]);
     }, $providers, range(0, count($providers) - 1));

@@ -4,9 +4,11 @@ namespace Drupal\geocoder_geofield\Plugin\Field\FieldFormatter;
 
 use Drupal\Component\Plugin\Exception\PluginException;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Utility\LinkGeneratorInterface;
 use Drupal\geocoder\DumperPluginManager;
 use Drupal\geocoder\GeocoderInterface;
@@ -18,15 +20,14 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of the Geocode formatter.
- *
- * @FieldFormatter(
- *   id = "geocoder_geofield_reverse_geocode",
- *   label = @Translation("Reverse geocode"),
- *   field_types = {
- *     "geofield",
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'geocoder_geofield_reverse_geocode',
+  label: new TranslatableMarkup('Reverse geocode'),
+  field_types: [
+    'geofield',
+  ],
+)]
 class ReverseGeocodeGeofieldFormatter extends GeocodeFormatter {
 
   /**
@@ -104,6 +105,9 @@ class ReverseGeocodeGeofieldFormatter extends GeocodeFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -126,6 +130,9 @@ class ReverseGeocodeGeofieldFormatter extends GeocodeFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A renderable array for the field items.
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
     $elements = [];
@@ -135,7 +142,7 @@ class ReverseGeocodeGeofieldFormatter extends GeocodeFormatter {
 
       foreach ($items as $delta => $item) {
         /** @var \Geometry $geom */
-        $geom = $this->geoPhpWrapper->load($item->value);
+        $geom = $this->geoPhpWrapper->load($item->getValue()['value'] ?? NULL);
 
         /** @var \Point $centroid */
         $centroid = $geom->getCentroid();

@@ -9,7 +9,7 @@ dependencies:
     - field_layout
     - hide_revision_field
     - layout_discovery
-    - text
+    - text_with_summary
 third_party_settings:
   field_layout:
     id: layout_onecol

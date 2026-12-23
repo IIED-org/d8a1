@@ -10,3 +10,9 @@ parameters:
     - .
   ignoreErrors:
     - "#^Unsafe usage of new static#"
+    # drupal_static() is only called on core versions without the
+    # cache.memory service, where it is not deprecated.
+    -
+      identifier: function.deprecated
+      path: src/GeocoderMemoryCache.php
+      reportUnmatched: false

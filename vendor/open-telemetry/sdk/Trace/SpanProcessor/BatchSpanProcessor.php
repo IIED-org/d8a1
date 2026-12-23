@@ -7,7 +7,8 @@ namespace OpenTelemetry\SDK\Trace\SpanProcessor;
 use function assert;
 use function count;
 use InvalidArgumentException;
-use OpenTelemetry\API\Behavior\LogsMessagesTrait;
+use function min;
+use OpenTelemetry\API\Behavior\Internal\ConfiguredLogger;
 use OpenTelemetry\API\Common\Time\ClockInterface;
 use OpenTelemetry\API\Metrics\CounterInterface;
 use OpenTelemetry\API\Metrics\MeterProviderInterface;
@@ -15,7 +16,9 @@ use OpenTelemetry\API\Metrics\ObserverInterface;
 use OpenTelemetry\API\Metrics\UpDownCounterInterface;
 use OpenTelemetry\Context\Context;
 use OpenTelemetry\Context\ContextInterface;
+use OpenTelemetry\SDK\Common\Export\PartialSuccessInterface;
 use OpenTelemetry\SDK\Common\Future\CancellationInterface;
+use OpenTelemetry\SDK\Common\Util\LogsToLoggerTrait;
 use OpenTelemetry\SDK\Trace\ReadableSpanInterface;
 use OpenTelemetry\SDK\Trace\ReadWriteSpanInterface;
 use OpenTelemetry\SDK\Trace\SpanDataInterface;
@@ -24,13 +27,20 @@ use OpenTelemetry\SDK\Trace\SpanProcessorInterface;
 use OpenTelemetry\SemConv\Incubating\Attributes\OtelIncubatingAttributes;
 use OpenTelemetry\SemConv\Incubating\Metrics\OtelIncubatingMetrics;
 use OpenTelemetry\SemConv\Version;
+use Psr\Log\LoggerInterface;
 use SplQueue;
 use function sprintf;
 use Throwable;
 
 class BatchSpanProcessor implements SpanProcessorInterface
 {
-    use LogsMessagesTrait;
+    use LogsToLoggerTrait {
+        logDebug as private;
+        logInfo as private;
+        logNotice as private;
+        logWarning as private;
+        logError as private;
+    }
 
     public const DEFAULT_SCHEDULE_DELAY = 5000;
     public const DEFAULT_EXPORT_TIMEOUT = 30000;
@@ -73,6 +83,7 @@ class BatchSpanProcessor implements SpanProcessorInterface
         int $maxExportBatchSize = self::DEFAULT_MAX_EXPORT_BATCH_SIZE,
         private readonly bool $autoFlush = true,
         ?MeterProviderInterface $meterProvider = null,
+        private readonly LoggerInterface $logger = new ConfiguredLogger(),
     ) {
         if ($maxQueueSize <= 0) {
             throw new InvalidArgumentException(sprintf('Maximum queue size (%d) must be greater than zero', $maxQueueSize));
@@ -87,7 +98,7 @@ class BatchSpanProcessor implements SpanProcessorInterface
             throw new InvalidArgumentException(sprintf('Maximum export batch size (%d) must be greater than zero', $maxExportBatchSize));
         }
         if ($maxExportBatchSize > $maxQueueSize) {
-            self::logWarning(sprintf('Maximum export batch size (%d) exceeds maximum queue size (%d), using %2$d', $maxExportBatchSize, $maxQueueSize));
+            $this->logWarning(sprintf('Maximum export batch size (%d) exceeds maximum queue size (%d), using %2$d', $maxExportBatchSize, $maxQueueSize));
             $maxExportBatchSize = $maxQueueSize;
         }
         $this->maxQueueSize = $maxQueueSize;
@@ -166,7 +177,8 @@ class BatchSpanProcessor implements SpanProcessorInterface
         }
 
         if ($this->queueSize === $this->maxQueueSize) {
-            $this->spanProcessedCounter?->add(1, $this->processorAttributes + ['error.type' => '_OTHER']);
+            // @see https://github.com/open-telemetry/semantic-conventions/blob/v1.36.0/docs/otel/sdk-metrics.md#metric-otelsdkprocessorspanprocessed
+            $this->spanProcessedCounter?->add(1, $this->processorAttributes + ['error.type' => 'queue_full']);
 
             return;
         }
@@ -240,7 +252,7 @@ class BatchSpanProcessor implements SpanProcessorInterface
                         if ($propagateResult) {
                             $exception = $e;
                         } else {
-                            self::logError(sprintf('Unhandled %s error', $flushMethod), ['exception' => $e]);
+                            $this->logError(sprintf('Unhandled %s error', $flushMethod), ['exception' => $e]);
                         }
                     } finally {
                         $scope->detach();
@@ -260,14 +272,27 @@ class BatchSpanProcessor implements SpanProcessorInterface
                 $this->spanInflightCounter?->add($batchSize, $this->exporterAttributes);
 
                 try {
-                    $this->exporter->export($this->queue->dequeue())->await();
-                    $this->spanExportedCounter?->add($batchSize, $this->exporterAttributes);
                     $this->spanProcessedCounter?->add($batchSize, $this->processorAttributes);
+                    $result = $this->exporter->export($this->queue->dequeue())->await();
+                    $rejected = $result === false && $this->exporter instanceof PartialSuccessInterface
+                        ? min($batchSize, $this->exporter->getLastRejectedCount())
+                        : 0;
+                    if ($rejected > 0) {
+                        // partial success: the receiver accepted the rest of the batch
+                        if ($rejected < $batchSize) {
+                            $this->spanExportedCounter?->add($batchSize - $rejected, $this->exporterAttributes);
+                        }
+                        // @see https://github.com/open-telemetry/semantic-conventions/blob/v1.36.0/docs/otel/sdk-metrics.md#metric-otelsdkexporterspanexported
+                        $this->spanExportedCounter?->add($rejected, $this->exporterAttributes + ['error.type' => 'rejected']);
+                    } else {
+                        // '_OTHER' is the semconv catch-all for errors with no specific exception class or protocol code
+                        // @see https://github.com/open-telemetry/semantic-conventions/blob/v1.36.0/docs/registry/attributes/error.md
+                        $errorAttrs = $result === false ? ['error.type' => '_OTHER'] : [];
+                        $this->spanExportedCounter?->add($batchSize, $this->exporterAttributes + $errorAttrs);
+                    }
                 } catch (Throwable $e) {
-                    $errorAttrs = ['error.type' => $e::class];
-                    $this->spanExportedCounter?->add($batchSize, $this->exporterAttributes + $errorAttrs);
-                    $this->spanProcessedCounter?->add($batchSize, $this->processorAttributes + $errorAttrs);
-                    self::logError('Unhandled export error', ['exception' => $e]);
+                    $this->spanExportedCounter?->add($batchSize, $this->exporterAttributes + ['error.type' => $e::class]);
+                    $this->logError('Unhandled export error', ['exception' => $e]);
                 } finally {
                     $this->queueSize -= $batchSize;
                     $this->spanInflightCounter?->add(-$batchSize, $this->exporterAttributes);
@@ -299,5 +324,11 @@ class BatchSpanProcessor implements SpanProcessorInterface
         $this->queue->enqueue($this->batch);
         $this->batch = [];
         $this->nextScheduledRun = null;
+    }
+
+    #[\Override]
+    private function logger(): LoggerInterface
+    {
+        return $this->logger;
     }
 }

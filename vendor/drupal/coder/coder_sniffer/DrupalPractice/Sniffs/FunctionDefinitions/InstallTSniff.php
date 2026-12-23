@@ -46,8 +46,8 @@ class InstallTSniff extends FunctionDefinition
 
         $fileName = substr(basename($phpcsFile->getFilename()), 0, -8);
         $tokens   = $phpcsFile->getTokens();
-        if ($tokens[$stackPtr]['content'] !== ($fileName.'_install')
-            && $tokens[$stackPtr]['content'] !== ($fileName.'_requirements')
+        if ($tokens[$stackPtr]['content'] !== ($fileName . '_install')
+            && $tokens[$stackPtr]['content'] !== ($fileName . '_requirements')
         ) {
             return;
         }
@@ -66,7 +66,7 @@ class InstallTSniff extends FunctionDefinition
         while ($string !== false) {
             if ($tokens[$string]['content'] === 't' || $tokens[$string]['content'] === 'st') {
                 $opener = $phpcsFile->findNext(
-                    Tokens::$emptyTokens,
+                    Tokens::EMPTY_TOKENS,
                     ($string + 1),
                     null,
                     true
@@ -85,8 +85,5 @@ class InstallTSniff extends FunctionDefinition
                 $tokens[$functionPtr]['scope_closer']
             );
         }//end while
-
-    }//end processFunction()
-
-
-}//end class
+    }
+}

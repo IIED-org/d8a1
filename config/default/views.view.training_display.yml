@@ -20,6 +20,7 @@ dependencies:
     - node
     - options
     - text
+    - text_with_summary
     - user
 id: training_display
 label: 'Training display'
@@ -1717,6 +1718,8 @@ display:
             min_placeholder: ''
             max_placeholder: ''
             placeholder: ''
+            min_label: Min
+            max_label: Max
           is_grouped: false
           group_info:
             label: ''

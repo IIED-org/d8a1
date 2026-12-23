@@ -5,12 +5,16 @@ namespace Drupal\Tests\geocoder\Kernel;
 use Drupal\geocoder\Entity\GeocoderProvider;
 use Drupal\KernelTests\KernelTestBase;
 use Geocoder\Query\GeocodeQuery;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests basic Geocoder functionality.
  *
  * @group geocoder
  */
+#[Group('geocoder')]
+#[RunTestsInSeparateProcesses]
 class GeocoderKernelTest extends KernelTestBase {
 
   /**

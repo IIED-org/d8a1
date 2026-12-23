@@ -81,7 +81,7 @@ dependencies:
     - field.field.node.initiative.field_year_finished
     - node.type.initiative
   module:
-    - text
+    - text_with_summary
     - user
 id: node.initiative.teaser
 targetEntityType: node

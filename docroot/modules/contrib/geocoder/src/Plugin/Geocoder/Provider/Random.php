@@ -3,6 +3,7 @@
 namespace Drupal\geocoder\Plugin\Geocoder\Provider;
 
 use Drupal\Core\Locale\CountryManager;
+use Drupal\geocoder\Attribute\GeocoderProvider;
 use Drupal\geocoder\ProviderBase;
 use Geocoder\Model\Address;
 use Geocoder\Model\AddressCollection;
@@ -10,12 +11,11 @@ use Geocoder\Model\AdminLevelCollection;
 
 /**
  * A geocoder provider that resolves random addresses.
- *
- * @GeocoderProvider(
- *  id = "random",
- *  name = "Random"
- * )
  */
+#[GeocoderProvider(
+  id: 'random',
+  name: 'Random',
+)]
 class Random extends ProviderBase {
 
   /**
@@ -61,9 +61,10 @@ class Random extends ProviderBase {
   /**
    * Get Random Country info.
    *
-   * @todo [cc]: Tidy-up, document, etc.
-   */
-  private function getRandomCountryInfo($type = NULL) {
+   * @param string|null $type
+   *   The type string, if set.
+   * */
+  private function getRandomCountryInfo(?string $type = NULL) {
     $manager = new CountryManager($this->getModuleHandler());
     $countries = $manager->getList();
     uksort($countries, function () {

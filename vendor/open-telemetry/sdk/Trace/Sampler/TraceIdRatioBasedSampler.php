@@ -86,6 +86,9 @@ class TraceIdRatioBasedSampler implements SamplerInterface
     /**
      * Computes the 56-bit rejection threshold (T-value) for a given probability.
      *
+     * Deprecated, this implementation has rounding errors near `2**-56`. Use
+     * {@link \OpenTelemetry\SDK\Trace\Sampler\Consistent\ConsistentSamplingUtil::computeTValue()} instead.
+     *
      * The T-value is computed as `2**56*(1-$probability)` with a precision of
      * `2**-($wordSize*⌈-log2($probability)/$wordSize+$precision-1⌉)`.
      *

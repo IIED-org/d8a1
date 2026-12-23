@@ -39,8 +39,7 @@ class ConstantNameSniff implements Sniff
             T_STRING,
             T_CONST,
         ];
-
-    }//end register()
+    }
 
 
     /**
@@ -72,7 +71,7 @@ class ConstantNameSniff implements Sniff
 
         if ($tokens[$stackPtr]['code'] === T_CONST) {
             // This is a class constant.
-            $constant = $phpcsFile->findNext(Tokens::$emptyTokens, ($stackPtr + 1), null, true);
+            $constant = $phpcsFile->findNext(Tokens::EMPTY_TOKENS, ($stackPtr + 1), null, true);
             if ($constant === false) {
                 return;
             }
@@ -82,7 +81,7 @@ class ConstantNameSniff implements Sniff
             if (strpos($constName, $expectedStart) !== 0) {
                 $warning = 'All constants defined by a module must be prefixed with the module\'s name, expected "%s" but found "%s"';
                 $data    = [
-                    $expectedStart."_$constName",
+                    $expectedStart . "_$constName",
                     $constName,
                 ];
                 $phpcsFile->addWarning($warning, $stackPtr, 'ConstConstantStart', $data);
@@ -106,7 +105,7 @@ class ConstantNameSniff implements Sniff
 
         // If the next non-whitespace token after this token
         // is not an opening parenthesis then it is not a function call.
-        $openBracket = $phpcsFile->findNext(Tokens::$emptyTokens, ($stackPtr + 1), null, true);
+        $openBracket = $phpcsFile->findNext(Tokens::EMPTY_TOKENS, ($stackPtr + 1), null, true);
         if ($openBracket === false) {
             return;
         }
@@ -123,13 +122,10 @@ class ConstantNameSniff implements Sniff
         if (strpos($constName, $expectedStart) !== 0) {
             $warning = 'All constants defined by a module must be prefixed with the module\'s name, expected "%s" but found "%s"';
             $data    = [
-                $expectedStart."_$constName",
+                $expectedStart . "_$constName",
                 $constName,
             ];
             $phpcsFile->addWarning($warning, $stackPtr, 'ConstantStart', $data);
         }//end if
-
-    }//end process()
-
-
-}//end class
+    }
+}

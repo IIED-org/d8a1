@@ -3,6 +3,9 @@
 [![Mirror](https://img.shields.io/badge/mirror-opentelemetry--php:sem--conv-blue)](https://github.com/opentelemetry-php/sem-conv)
 [![Latest Version](http://poser.pugx.org/open-telemetry/sem-conv/v/unstable)](https://packagist.org/packages/open-telemetry/sem-conv/)
 [![Stable](http://poser.pugx.org/open-telemetry/sem-conv/v/stable)](https://packagist.org/packages/open-telemetry/sem-conv/)
+<!-- package-badges:start -->
+[![CI](https://github.com/open-telemetry/opentelemetry-php/actions/workflows/php.yml/badge.svg?branch=main)](https://github.com/open-telemetry/opentelemetry-php/actions/workflows/php.yml?query=branch%3Amain)
+<!-- package-badges:end -->
 
 # OpenTelemetry Semantic Conventions
 
@@ -20,8 +23,10 @@ Semantic conventions are separated into `stable` and `incubating`. Both are gene
 
 Instrumentation authors should use stable conventions where possible, but may use incubating conventions.
 
-Deprecated conventions will be removed immediately from the next release after their deprecation, and there is no
-backwards compatibility guarantee for deprecated conventions.
+Deprecated conventions are kept and marked `@deprecated`, with their replacement where upstream names one. They are
+not removed in a minor or patch release, following the
+[semantic conventions guidance for code generation](https://github.com/open-telemetry/semantic-conventions/blob/v1.45.0/docs/non-normative/code-generation.md#deprecated-conventions).
+Move to the replacement when you can.
 
 ## Stable
 

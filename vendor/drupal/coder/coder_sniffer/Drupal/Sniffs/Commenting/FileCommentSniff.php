@@ -38,8 +38,7 @@ class FileCommentSniff implements Sniff
     public function register()
     {
         return [T_OPEN_TAG];
-
-    }//end register()
+    }
 
 
     /**
@@ -122,7 +121,7 @@ class FileCommentSniff implements Sniff
                 // insert a space after the stars.
                 if (strpos($content, '/**') === 0) {
                     $phpcsFile->fixer->replaceToken($commentStart, str_replace('/**', '/** ', $content));
-                } else if (strpos($content, '/*') === 0) {
+                } elseif (strpos($content, '/*') === 0) {
                     // Just turn the /* ... */ style comment into a /** ... */ style
                     // comment.
                     $phpcsFile->fixer->replaceToken($commentStart, str_replace('/*', '/**', $content));
@@ -133,21 +132,17 @@ class FileCommentSniff implements Sniff
             }
 
             return ($phpcsFile->numTokens + 1);
-        } else if ($commentStart === false || $tokens[$commentStart]['code'] !== T_DOC_COMMENT_OPEN_TAG) {
+        } elseif ($commentStart === false || $tokens[$commentStart]['code'] !== T_DOC_COMMENT_OPEN_TAG) {
             $fix = $phpcsFile->addFixableError('Missing file doc comment', 0, 'Missing');
             if ($fix === true) {
                 // Only PHP has a real opening tag, additional newline at the
                 // beginning here.
-                if ($phpcsFile->tokenizerType === 'PHP') {
-                    // In templates add the file doc block to the very beginning of
-                    // the file.
-                    if ($tokens[0]['code'] === T_INLINE_HTML) {
-                        $phpcsFile->fixer->addContentBefore(0, "<?php\n\n/**\n * @file\n */\n?>\n");
-                    } else {
-                        $phpcsFile->fixer->addContent($stackPtr, "\n/**\n * @file\n */\n");
-                    }
+                // In templates add the file doc block to the very beginning of
+                // the file.
+                if ($tokens[0]['code'] === T_INLINE_HTML) {
+                    $phpcsFile->fixer->addContentBefore(0, "<?php\n\n/**\n * @file\n */\n?>\n");
                 } else {
-                    $phpcsFile->fixer->addContent($stackPtr, "/**\n * @file\n */\n");
+                    $phpcsFile->fixer->addContent($stackPtr, "\n/**\n * @file\n */\n");
                 }
             }
 
@@ -166,13 +161,7 @@ class FileCommentSniff implements Sniff
             if ($fileTag === false) {
                 $fix = $phpcsFile->addFixableError('Missing file doc comment', $stackPtr, 'Missing');
                 if ($fix === true) {
-                    // Only PHP has a real opening tag, additional newline at the
-                    // beginning here.
-                    if ($phpcsFile->tokenizerType === 'PHP') {
-                        $phpcsFile->fixer->addContent($stackPtr, "\n/**\n * @file\n */\n");
-                    } else {
-                        $phpcsFile->fixer->addContent($stackPtr, "/**\n * @file\n */\n");
-                    }
+                    $phpcsFile->fixer->addContent($stackPtr, "\n/**\n * @file\n */\n");
                 }
 
                 return ($phpcsFile->numTokens + 1);
@@ -225,8 +214,7 @@ class FileCommentSniff implements Sniff
             && $tokens[$next]['code'] === T_CLOSE_TAG
         ) {
             $error = 'There must be no blank line after the file comment in a template';
-            // cspell:ignore TeamplateSpacingAfterComment
-            $fix = $phpcsFile->addFixableError($error, $commentEnd, 'TeamplateSpacingAfterComment');
+            $fix   = $phpcsFile->addFixableError($error, $commentEnd, 'TemplateSpacingAfterComment');
             if ($fix === true) {
                 $phpcsFile->fixer->beginChangeset();
                 $uselessLine = ($commentEnd + 1);
@@ -242,8 +230,5 @@ class FileCommentSniff implements Sniff
 
         // Ignore the rest of the file.
         return ($phpcsFile->numTokens + 1);
-
-    }//end process()
-
-
-}//end class
+    }
+}

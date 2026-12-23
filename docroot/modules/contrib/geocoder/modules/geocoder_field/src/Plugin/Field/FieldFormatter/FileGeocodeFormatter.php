@@ -3,10 +3,12 @@
 namespace Drupal\geocoder_field\Plugin\Field\FieldFormatter;
 
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Utility\LinkGeneratorInterface;
 use Drupal\geocoder\DumperPluginManager;
 use Drupal\geocoder\Entity\GeocoderProvider;
@@ -18,18 +20,16 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of the Geocode formatter for File and Image fields.
- *
- * @FieldFormatter(
- *   id = "geocoder_geocode_formatter_file",
- *   label = @Translation("Geocode File/Image Gps Exif"),
- *   field_types = {
- *     "file",
- *     "image",
- *   },
- *   description =
- *   "Extracts valid GPS Exif data from the file/image (if existing)"
- * )
  */
+#[FieldFormatter(
+  id: 'geocoder_geocode_formatter_file',
+  label: new TranslatableMarkup('Geocode File/Image Gps Exif'),
+  description: new TranslatableMarkup('Extracts valid GPS Exif data from the file/image (if existing)'),
+  field_types: [
+    'file',
+    'image',
+  ],
+)]
 class FileGeocodeFormatter extends GeocodeFormatterBase {
 
   /**
@@ -114,6 +114,9 @@ class FileGeocodeFormatter extends GeocodeFormatterBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -136,6 +139,9 @@ class FileGeocodeFormatter extends GeocodeFormatterBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The settings form elements.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
     $element['intro'] = [
@@ -174,6 +180,9 @@ class FileGeocodeFormatter extends GeocodeFormatterBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A short summary of the formatter settings.
    */
   public function settingsSummary() {
     $summary['intro'] = $this->pluginDefinition['description'];
@@ -183,6 +192,9 @@ class FileGeocodeFormatter extends GeocodeFormatterBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A renderable array for the field items.
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
     $elements = [];
@@ -194,7 +206,7 @@ class FileGeocodeFormatter extends GeocodeFormatterBase {
       $preprocessor->setField($items)->preprocess();
       $providers = $this->getEnabledGeocoderProviders();
       foreach ($items as $delta => $item) {
-        if ($address_collection = $this->geocoder->geocode($item->value, $providers)) {
+        if ($address_collection = $this->geocoder->geocode($item->getValue()['value'] ?? NULL, $providers)) {
           $elements[$delta] = [
             '#markup' => $dumper->dump($address_collection->first()),
           ];

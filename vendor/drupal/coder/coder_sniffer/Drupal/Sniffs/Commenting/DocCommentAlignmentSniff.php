@@ -35,8 +35,7 @@ class DocCommentAlignmentSniff implements Sniff
     public function register()
     {
         return [T_DOC_COMMENT_OPEN_TAG];
-
-    }//end register()
+    }
 
 
     /**
@@ -53,7 +52,7 @@ class DocCommentAlignmentSniff implements Sniff
         $tokens = $phpcsFile->getTokens();
 
         // We are only interested in function/class/interface doc block comments.
-        $ignore = Tokens::$emptyTokens;
+        $ignore = Tokens::EMPTY_TOKENS;
 
         $nextToken = $phpcsFile->findNext($ignore, ($stackPtr + 1), null, true);
         $ignore    = [
@@ -65,15 +64,12 @@ class DocCommentAlignmentSniff implements Sniff
             T_PROTECTED => true,
             T_STATIC    => true,
             T_ABSTRACT  => true,
-            T_PROPERTY  => true,
-            T_OBJECT    => true,
-            T_PROTOTYPE => true,
             T_VAR       => true,
         ];
 
         if (isset($ignore[$tokens[$nextToken]['code']]) === false) {
             // Could be a file comment.
-            $prevToken = $phpcsFile->findPrevious(Tokens::$emptyTokens, ($stackPtr - 1), null, true);
+            $prevToken = $phpcsFile->findPrevious(Tokens::EMPTY_TOKENS, ($stackPtr - 1), null, true);
             if ($tokens[$prevToken]['code'] !== T_OPEN_TAG) {
                 return;
             }
@@ -130,7 +126,7 @@ class DocCommentAlignmentSniff implements Sniff
                 if ($fix === true) {
                     $phpcsFile->fixer->addContent($i, ' ');
                 }
-            } else if ($tokens[($i + 2)]['code'] === T_DOC_COMMENT_TAG
+            } elseif ($tokens[($i + 2)]['code'] === T_DOC_COMMENT_TAG
                 && $tokens[($i + 1)]['content'] !== ' '
                 // Special @code/@endcode/@see tags can have more than 1 space.
                 && in_array(
@@ -152,8 +148,5 @@ class DocCommentAlignmentSniff implements Sniff
                 }
             }//end if
         }//end for
-
-    }//end process()
-
-
-}//end class
+    }
+}

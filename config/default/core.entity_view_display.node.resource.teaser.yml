@@ -20,7 +20,7 @@ dependencies:
     - field.field.node.resource.field_standalone_resource
     - node.type.resource
   module:
-    - text
+    - text_with_summary
     - user
 id: node.resource.teaser
 targetEntityType: node

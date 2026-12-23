@@ -2,15 +2,15 @@
 
 namespace Drupal\geocoder\Plugin\Geocoder\Dumper;
 
+use Drupal\geocoder\Attribute\GeocoderDumper;
 use Drupal\geocoder\DumperBase;
 
 /**
  * Provides a WKT geocoder dumper plugin.
- *
- * @GeocoderDumper(
- *   id = "wkt",
- *   name = "WKT",
- *   handler = "\Geocoder\Dumper\Wkt"
- * )
  */
+#[GeocoderDumper(
+  id: 'wkt',
+  name: 'WKT',
+  handler: '\Geocoder\Dumper\Wkt',
+)]
 class Wkt extends DumperBase {}

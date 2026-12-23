@@ -10,6 +10,21 @@ conventions themselves are in the
 
 ## Unreleased
 
+## 1.46.0 - 2026-12-17
+
+### Changed
+
+- Generated from [semantic conventions 1.46.0](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.46.0) ([#2204]).
+
+## 1.45.1 - 2026-11-26
+
+### Fixed
+
+- Restore the constants for deprecated conventions, which 1.45.0 removed. They are back, marked `@deprecated`, with
+  their replacement where upstream names one ([#2139]).
+
+[#2139]: https://github.com/open-telemetry/opentelemetry-php/issues/2139
+
 ## 1.45.0 - 2026-11-04
 
 ### Changed
@@ -17,6 +32,7 @@ conventions themselves are in the
 - Generated from [semantic conventions 1.45.0](https://github.com/open-telemetry/semantic-conventions/releases/tag/v1.45.0) ([#2111]).
 
 [#2111]: https://github.com/open-telemetry/opentelemetry-php/pull/2111
+[#2204]: https://github.com/open-telemetry/opentelemetry-php/pull/2204
 
 ## 1.44.0 and earlier
 

@@ -75,6 +75,7 @@ content:
     weight: 1
     region: ds_content
 hidden:
+  created: true
   field_last_password_reset: true
   field_password_expiration: true
   field_pending_expire_sent: true

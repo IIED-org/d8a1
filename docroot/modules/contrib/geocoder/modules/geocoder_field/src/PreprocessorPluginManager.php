@@ -9,7 +9,8 @@ use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Field\FieldConfigInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\geocoder\GeocoderPluginManagerBase;
-use Drupal\geocoder_field\Annotation\GeocoderPreprocessor;
+use Drupal\geocoder_field\Annotation\GeocoderPreprocessor as GeocoderPreprocessorAnnotation;
+use Drupal\geocoder_field\Attribute\GeocoderPreprocessor;
 
 /**
  * Provides a plugin manager for geocoder data preprocessors.
@@ -20,7 +21,7 @@ class PreprocessorPluginManager extends GeocoderPluginManagerBase {
    * {@inheritdoc}
    */
   public function __construct(\Traversable $namespaces, CacheBackendInterface $cache_backend, ModuleHandlerInterface $module_handler) {
-    parent::__construct('Plugin/Geocoder/Preprocessor', $namespaces, $module_handler, PreprocessorInterface::class, GeocoderPreprocessor::class);
+    parent::__construct('Plugin/Geocoder/Preprocessor', $namespaces, $module_handler, PreprocessorInterface::class, GeocoderPreprocessor::class, GeocoderPreprocessorAnnotation::class);
     $this->alterInfo('geocoder_preprocessor_info');
     $this->setCacheBackend($cache_backend, 'geocoder_preprocessor_plugins');
   }

@@ -85,7 +85,7 @@ dependencies:
     - ds
     - field_group
     - image
-    - text
+    - text_with_summary
     - user
 third_party_settings:
   ds:

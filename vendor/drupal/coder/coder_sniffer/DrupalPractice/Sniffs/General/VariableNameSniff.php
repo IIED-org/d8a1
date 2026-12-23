@@ -33,8 +33,7 @@ class VariableNameSniff extends FunctionCall
     public function registerFunctionNames()
     {
         return ['variable_get'];
-
-    }//end registerFunctionNames()
+    }
 
 
     /**
@@ -60,12 +59,12 @@ class VariableNameSniff extends FunctionCall
 
         // We assume that the sequence '#default_value' => variable_get(...)
         // indicates a variable that the module owns.
-        $arrow = $phpcsFile->findPrevious(Tokens::$emptyTokens, ($stackPtr - 1), null, true);
+        $arrow = $phpcsFile->findPrevious(Tokens::EMPTY_TOKENS, ($stackPtr - 1), null, true);
         if ($arrow === false || $tokens[$arrow]['code'] !== T_DOUBLE_ARROW) {
             return;
         }
 
-        $arrayKey = $phpcsFile->findPrevious(Tokens::$emptyTokens, ($arrow - 1), null, true);
+        $arrayKey = $phpcsFile->findPrevious(Tokens::EMPTY_TOKENS, ($arrow - 1), null, true);
         if ($arrayKey === false
             || $tokens[$arrayKey]['code'] !== T_CONSTANT_ENCAPSED_STRING
             || substr($tokens[$arrayKey]['content'], 1, -1) !== '#default_value'
@@ -94,8 +93,5 @@ class VariableNameSniff extends FunctionCall
             ];
             $phpcsFile->addWarning($warning, $argument['start'], 'VariableName', $data);
         }
-
-    }//end processFunctionCall()
-
-
-}//end class
+    }
+}

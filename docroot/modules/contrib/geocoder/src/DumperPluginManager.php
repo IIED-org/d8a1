@@ -9,7 +9,8 @@ use Drupal\Core\Field\FieldConfigInterface;
 use Drupal\Core\Locale\CountryManagerInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\Core\StringTranslation\StringTranslationTrait;
-use Drupal\geocoder\Annotation\GeocoderDumper;
+use Drupal\geocoder\Annotation\GeocoderDumper as GeocoderDumperAnnotation;
+use Drupal\geocoder\Attribute\GeocoderDumper;
 
 /**
  * Provides a plugin manager for geocoder dumpers.
@@ -43,14 +44,84 @@ class DumperPluginManager extends GeocoderPluginManagerBase {
   protected $messenger;
 
   /**
+   * The Address module subdivision repository, if available.
+   *
+   * @var \CommerceGuys\Addressing\Subdivision\SubdivisionRepositoryInterface|null
+   */
+  protected $subdivisionRepository;
+
+  /**
    * {@inheritdoc}
    */
   public function __construct(\Traversable $namespaces, CacheBackendInterface $cache_backend, ModuleHandlerInterface $module_handler, CountryManagerInterface $country_manager, MessengerInterface $messenger) {
-    parent::__construct('Plugin/Geocoder/Dumper', $namespaces, $module_handler, DumperInterface::class, GeocoderDumper::class);
+    parent::__construct('Plugin/Geocoder/Dumper', $namespaces, $module_handler, DumperInterface::class, GeocoderDumper::class, GeocoderDumperAnnotation::class);
     $this->alterInfo('geocoder_dumper_info');
     $this->setCacheBackend($cache_backend, 'geocoder_dumper_plugins');
     $this->countryManager = $country_manager;
     $this->messenger = $messenger;
+  }
+
+  /**
+   * Sets the (optional) Address module subdivision repository.
+   *
+   * @param \CommerceGuys\Addressing\Subdivision\SubdivisionRepositoryInterface|null $subdivision_repository
+   *   The subdivision repository, if the Address module is enabled.
+   */
+  public function setSubdivisionRepository($subdivision_repository = NULL): void {
+    $this->subdivisionRepository = $subdivision_repository;
+  }
+
+  /**
+   * Picks the administrative area value that fits the country subdivisions.
+   *
+   * Geocoders return several admin levels (e.g. region, province, city),
+   * while the Address field expects the one subdivision level the country
+   * address format uses (e.g. the province code "TA" for Italy, not the
+   * region "Puglia"). Picking a wrong one makes the Address field fail
+   * validation as soon as the entity is saved through a form.
+   *
+   * @param array $admin_levels
+   *   The GeoJson adminLevels property.
+   * @param string $country_code
+   *   The country code.
+   *
+   * @return string
+   *   The administrative area value.
+   */
+  protected function getAdministrativeAreaFromAdminLevels(array $admin_levels, string $country_code): string {
+    if (empty($admin_levels)) {
+      return '';
+    }
+    ksort($admin_levels);
+
+    if ($this->subdivisionRepository && !empty($country_code)) {
+      $subdivisions = $this->subdivisionRepository->getList([$country_code]);
+      if (!empty($subdivisions)) {
+        $codes_by_name = array_change_key_case(array_flip($subdivisions));
+        $codes = array_change_key_case(array_combine(array_keys($subdivisions), array_keys($subdivisions)));
+        foreach ($admin_levels as $admin_level) {
+          foreach (['code', 'name'] as $key) {
+            $value = mb_strtolower(trim((string) ($admin_level[$key] ?? '')));
+            if ($value === '') {
+              continue;
+            }
+            if (isset($codes[$value])) {
+              return (string) $codes[$value];
+            }
+            if (isset($codes_by_name[$value])) {
+              return (string) $codes_by_name[$value];
+            }
+          }
+        }
+        // The country has predefined subdivisions, but none matched: better
+        // leave the value empty than store an invalid one.
+        return '';
+      }
+    }
+
+    // No predefined subdivisions: keep the first (top) admin level.
+    $admin_level = reset($admin_levels);
+    return (string) (!empty($admin_level['code']) ? $admin_level['code'] : ($admin_level['name'] ?? ''));
   }
 
   /**
@@ -73,11 +144,14 @@ class DumperPluginManager extends GeocoderPluginManagerBase {
       'locality' => '',
     ];
 
-    // Define an administrative_area line1 from adminLevels name, if existing.
-    $administrative_area = '';
-    if (!empty($geojson_array['properties']['adminLevels'])) {
-      $administrative_area = array_shift($geojson_array['properties']['adminLevels'])['code'];
-    }
+    $country_code = $this->setCountryFromGeojson($geojson);
+
+    // Define the administrative_area from the adminLevels code or name,
+    // matching the country subdivisions, if existing.
+    // @see https://www.drupal.org/project/geocoder/issues/3510705.
+    $administrative_area = is_array($geojson_array['properties']['adminLevels'])
+      ? $this->getAdministrativeAreaFromAdminLevels($geojson_array['properties']['adminLevels'], $country_code)
+      : '';
 
     // Define the address line1, adding a street number to it, if existing.
     $address_line1 = $geojson_array['properties']['streetName'];
@@ -86,7 +160,7 @@ class DumperPluginManager extends GeocoderPluginManagerBase {
     }
 
     return [
-      'country_code' => $this->setCountryFromGeojson($geojson),
+      'country_code' => $country_code,
       'address_line1' => $address_line1,
       'postal_code' => $geojson_array['properties']['postalCode'],
       'locality' => $geojson_array['properties']['locality'],

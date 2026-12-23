@@ -12,21 +12,21 @@
         const { pathPrefix } = drupalSettings.path;
         const geocodePath = `${baseUrl + pathPrefix}geocoder/api/geocode`;
         const addressFormatQueryUrl =
-          addressFormat === null ? "" : `&address_format=${addressFormat}`;
+          addressFormat === null ? '' : `&address_format=${addressFormat}`;
         return $.ajax({
           url: `${geocodePath}?address=${encodeURIComponent(
             address,
           )}&geocoder=${providers}${addressFormatQueryUrl}`,
-          type: "GET",
-          contentType: "application/json; charset=utf-8",
-          dataType: "json",
+          type: 'GET',
+          contentType: 'application/json; charset=utf-8',
+          dataType: 'json',
         });
       }
 
       // Run filters on page load if state is saved by browser.
       once(
-        "autocomplete-enabled",
-        ".origin-address-autocomplete .address-input",
+        'autocomplete-enabled',
+        '.origin-address-autocomplete .address-input',
         context,
       ).forEach(function (element) {
         const providers =
@@ -41,33 +41,30 @@
             // This bit uses the geocoder to fetch address values.
             source(request, response) {
               const thisElement = this.element;
-              thisElement.addClass("ui-autocomplete-loading");
+              thisElement.addClass('ui-autocomplete-loading');
               // Execute the geocoder.
-              $.when(
-                geocode(request.term, providers, addressFormat).then(
-                  // On Resolve/Success.
-                  function (results) {
-                    response(
-                      $.map(results, function (item) {
-                        thisElement.removeClass("ui-autocomplete-loading");
-                        return {
-                          // the value property is needed to be passed to the select.
-                          value: item.formatted_address,
-                        };
-                      }),
-                    );
-                  },
-                  // On Reject/Error.
-                  function () {
-                    response(function () {
-                      return false;
-                    });
-                  },
-                ),
+              geocode(request.term, providers, addressFormat).then(
+                // On Resolve/Success.
+                function (results) {
+                  thisElement.removeClass('ui-autocomplete-loading');
+                  response(
+                    Object.values(results || {}).map(function (item) {
+                      return {
+                        // the value property is needed to be passed to the select.
+                        value: item.formatted_address,
+                      };
+                    }),
+                  );
+                },
+                // On Reject/Error.
+                function () {
+                  thisElement.removeClass('ui-autocomplete-loading');
+                  response([]);
+                },
               );
             },
           })
-          .addClass("form-autocomplete");
+          .addClass('form-autocomplete');
       });
     },
   };

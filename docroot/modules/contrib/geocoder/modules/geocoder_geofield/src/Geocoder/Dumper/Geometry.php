@@ -37,7 +37,7 @@ class Geometry implements Dumper {
   /**
    * {@inheritdoc}
    */
-  public function dump(Location $location) {
+  public function dump(Location $location): mixed {
     return $this->geophp->load($this->dumper->dump($location), 'json');
   }
 
