@@ -72,7 +72,7 @@
     "drupal/asset_injector": "~2.21.0",
     "drupal/username_enumeration_prevention": "~1.4.0",
     "drupal/http_response_headers": "^3.0",
-    "drupal/memcache": "~2.6.0",
+    "drupal/memcache": "^2.11",
     "drupal/pathauto": "~1.13.0",
     "drupal/content_moderation_notifications": "^3.2",
     "drupal/leaflet": "^10.2",
