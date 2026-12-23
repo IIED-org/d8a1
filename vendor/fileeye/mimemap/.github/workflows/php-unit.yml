@@ -2,11 +2,9 @@ name: PHPUnit Tests
 
 on:
   push:
-    branches: [ master ]
-  schedule:
-    - cron: "0 6 * * 3"
+    branches: [ 2.2 ]
   pull_request:
-    branches: [ master ]
+    branches: [ 2.2 ]
 
 jobs:
   phpunit:
@@ -28,6 +26,8 @@ jobs:
           - php-version: "8.5"
             php-unit-args: "-c phpunit.xml"
           - php-version: "8.6"
+            php-unit-args: "-c phpunit.xml"
+          - php-version: "8.7"
             php-unit-args: "-c phpunit.xml --fail-on-deprecation --fail-on-phpunit-deprecation"
 
     steps:

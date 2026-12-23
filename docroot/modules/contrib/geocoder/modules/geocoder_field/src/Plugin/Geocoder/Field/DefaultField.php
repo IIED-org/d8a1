@@ -10,29 +10,30 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\Core\Plugin\PluginBase;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\Core\Utility\LinkGeneratorInterface;
 use Drupal\geocoder\DumperPluginManager;
 use Drupal\geocoder\ProviderPluginManager;
+use Drupal\geocoder_field\Attribute\GeocoderField;
 use Drupal\geocoder_field\GeocoderFieldPluginInterface;
 use Drupal\geocoder_field\GeocoderFieldPluginManager;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a default generic geocoder field plugin.
- *
- * @GeocoderField(
- *   id = "default",
- *   label = @Translation("Generic geofield field plugin"),
- *   field_types = {
- *     "text",
- *     "text_long",
- *     "text_with_summary",
- *     "string",
- *     "string_long",
- *   }
- * )
  */
+#[GeocoderField(
+  id: 'default',
+  label: new TranslatableMarkup('Generic geofield field plugin'),
+  field_types: [
+    'text',
+    'text_long',
+    'text_with_summary',
+    'string',
+    'string_long',
+  ],
+)]
 class DefaultField extends PluginBase implements GeocoderFieldPluginInterface, ContainerFactoryPluginInterface {
 
   /**
@@ -143,6 +144,9 @@ class DefaultField extends PluginBase implements GeocoderFieldPluginInterface, C
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(

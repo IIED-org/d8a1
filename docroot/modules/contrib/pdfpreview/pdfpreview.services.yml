@@ -2,3 +2,8 @@ services:
   pdfpreview.generator:
     class: Drupal\pdfpreview\PDFPreviewGenerator
     arguments: ['@config.factory', '@file_system', '@transliteration', '@image.toolkit.manager', '@language_manager']
+  Drupal\pdfpreview\PDFPreviewGenerator: '@pdfpreview.generator'
+
+  Drupal\pdfpreview\Hook\PdfpreviewHooks:
+    class: Drupal\pdfpreview\Hook\PdfpreviewHooks
+    autowire: true

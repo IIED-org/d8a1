@@ -9,12 +9,16 @@ use Geocoder\Collection;
 use Geocoder\Model\Coordinates;
 use Geocoder\Query\GeocodeQuery;
 use Geocoder\Query\ReverseQuery;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests integration with PHP Geocoder provider.
  *
  * @group Geocoder
  */
+#[Group('Geocoder')]
+#[RunTestsInSeparateProcesses]
 class ProviderTest extends KernelTestBase {
 
   /**
@@ -84,9 +88,31 @@ class ProviderTest extends KernelTestBase {
    * Test directly reverse query via provider.
    */
   public function testReverseQuery(): void {
+    $this->checkReverseQuery($this->provider);
+  }
+
+  /**
+   * Test directly reverse query via an attribute-based provider.
+   */
+  public function testReverseQueryWithAttributeBasedProvider(): void {
+    $provider = GeocoderProvider::create([
+      'id' => 'geocoder_attribute_based_test_provider',
+      'plugin' => 'geocoder_attribute_based_test_provider',
+    ]);
+    $provider->save();
+    $this->checkReverseQuery($provider);
+  }
+
+  /**
+   * Test reverse query using a particular provider.
+   *
+   * @param \Drupal\geocoder\GeocoderProviderInterface $provider
+   *   The geocoder provider.
+   */
+  protected function checkReverseQuery($provider) {
     $query = ReverseQuery::create(new Coordinates(1, 1));
     /** @var \Drupal\geocoder\ProviderGeocoderPhpInterface $plugin */
-    $plugin = $this->provider->getPlugin();
+    $plugin = $provider->getPlugin();
     $result = $plugin->reverseQuery($query);
     assert($result instanceof Collection);
     $this->assertEquals(75020, $result->first()->getPostalCode());

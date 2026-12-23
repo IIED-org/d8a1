@@ -7,8 +7,14 @@ namespace Drupal\geocoder\Entity;
 use Drupal\Component\Plugin\ConfigurableInterface;
 use Drupal\Component\Plugin\LazyPluginCollection;
 use Drupal\Core\Config\Entity\ConfigEntityBase;
+use Drupal\Core\Entity\Attribute\ConfigEntityType;
+use Drupal\Core\Entity\EntityDeleteForm;
 use Drupal\Core\Entity\EntityWithPluginCollectionInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
+use Drupal\geocoder\Form\GeocoderProviderAddForm;
+use Drupal\geocoder\Form\GeocoderProviderEditForm;
 use Drupal\geocoder\GeocoderProviderInterface;
+use Drupal\geocoder\GeocoderProviderListBuilder;
 use Drupal\geocoder\Plugin\GeocoderProviderPluginCollection;
 use Drupal\geocoder\ProviderInterface;
 
@@ -17,6 +23,9 @@ use Drupal\geocoder\ProviderInterface;
  *
  * This entity wraps a Geocoder provider plugin and supplies the configuration
  * for it.
+ *
+ * The annotation is kept next to the attribute for Drupal core versions that
+ * cannot discover entity type attributes yet. Keep both in sync.
  *
  * @ConfigEntityType(
  *   id = "geocoder_provider",
@@ -55,6 +64,42 @@ use Drupal\geocoder\ProviderInterface;
  *   }
  * )
  */
+#[ConfigEntityType(
+  id: 'geocoder_provider',
+  label: new TranslatableMarkup('Geocoder provider'),
+  label_collection: new TranslatableMarkup('Geocoder providers'),
+  label_singular: new TranslatableMarkup('geocoder provider'),
+  label_plural: new TranslatableMarkup('geocoder providers'),
+  config_prefix: 'geocoder_provider',
+  entity_keys: [
+    'id' => 'id',
+    'label' => 'label',
+  ],
+  handlers: [
+    'list_builder' => GeocoderProviderListBuilder::class,
+    'form' => [
+      'add' => GeocoderProviderAddForm::class,
+      'edit' => GeocoderProviderEditForm::class,
+      'delete' => EntityDeleteForm::class,
+    ],
+  ],
+  links: [
+    'collection' => '/admin/config/system/geocoder/geocoder-provider',
+    'edit-form' => '/admin/config/system/geocoder/geocoder-provider/manage/{geocoder_provider}',
+    'delete-form' => '/admin/config/system/geocoder/geocoder-provider/manage/{geocoder_provider}/delete',
+  ],
+  admin_permission: 'administer site configuration',
+  label_count: [
+    'singular' => '@count geocoder provider',
+    'plural' => '@count geocoder providers',
+  ],
+  config_export: [
+    'id',
+    'label',
+    'plugin',
+    'configuration',
+  ],
+)]
 class GeocoderProvider extends ConfigEntityBase implements GeocoderProviderInterface, EntityWithPluginCollectionInterface {
 
   /**

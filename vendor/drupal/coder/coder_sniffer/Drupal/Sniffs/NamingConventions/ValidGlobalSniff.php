@@ -88,8 +88,7 @@ class ValidGlobalSniff implements Sniff
     public function register()
     {
         return [T_GLOBAL];
-
-    }//end register()
+    }
 
 
     /**
@@ -107,7 +106,7 @@ class ValidGlobalSniff implements Sniff
 
         $varToken = $stackPtr;
         // Find variable names until we hit a semicolon.
-        $ignore   = Tokens::$emptyTokens;
+        $ignore   = Tokens::EMPTY_TOKENS;
         $ignore[] = T_SEMICOLON;
         while (($varToken = $phpcsFile->findNext($ignore, ($varToken + 1), null, true, null, true)) !== false) {
             if ($tokens[$varToken]['code'] === T_VARIABLE
@@ -118,8 +117,5 @@ class ValidGlobalSniff implements Sniff
                 $phpcsFile->addError($error, $varToken, 'GlobalUnderScore');
             }
         }
-
-    }//end process()
-
-
-}//end class
+    }
+}

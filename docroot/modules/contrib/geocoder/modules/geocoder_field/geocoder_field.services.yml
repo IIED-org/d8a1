@@ -4,8 +4,35 @@ services:
     parent: default_plugin_manager
     arguments:
       ["@plugin.manager.geocoder.preprocessor", "@entity_field.manager"]
+  Drupal\geocoder_field\GeocoderFieldPluginManager: '@geocoder_field.plugin.manager.field'
 
   plugin.manager.geocoder.preprocessor:
     class: Drupal\geocoder_field\PreprocessorPluginManager
     parent: default_plugin_manager
     arguments: ["@country_manager"]
+  Drupal\geocoder_field\PreprocessorPluginManager: '@plugin.manager.geocoder.preprocessor'
+
+  geocoder_field.workspace_publishing_subscriber:
+    class: Drupal\geocoder_field\EventSubscriber\WorkspacePublishingSubscriber
+    arguments: ['@request_stack']
+    tags:
+      - { name: event_subscriber }
+
+  Drupal\geocoder_field\Hook\GeocoderFieldHooks:
+    class: Drupal\geocoder_field\Hook\GeocoderFieldHooks
+    autowire: true
+
+  geocoder_field.processor:
+    class: Drupal\geocoder_field\GeocoderFieldProcessor
+    arguments:
+      - '@plugin.manager.geocoder.preprocessor'
+      - '@plugin.manager.geocoder.dumper'
+      - '@geocoder'
+      - '@module_handler'
+      - '@country_manager'
+      - '@messenger'
+      - '@logger.channel.geocoder'
+      - '@?geofield.geophp'
+    calls:
+      - [setStringTranslation, ['@string_translation']]
+  Drupal\geocoder_field\GeocoderFieldProcessor: '@geocoder_field.processor'

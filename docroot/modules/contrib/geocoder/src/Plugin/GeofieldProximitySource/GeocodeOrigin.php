@@ -7,6 +7,7 @@ use Drupal\Core\Plugin\ContainerFactoryPluginInterface;
 use Drupal\geocoder\Entity\GeocoderProvider;
 use Drupal\geocoder\FormatterPluginManager;
 use Drupal\geocoder\Geocoder;
+use Drupal\geocoder\GeocoderMemoryCache;
 use Drupal\geocoder\ProviderPluginManager;
 use Drupal\geofield\Plugin\GeofieldProximitySourceBase;
 use Geocoder\Model\AddressCollection;
@@ -160,8 +161,9 @@ class GeocodeOrigin extends GeofieldProximitySourceBase implements ContainerFact
     ];
 
     if (!empty($address)) {
-      // Try static geocoding cache.
-      $cache = &drupal_static("geocoder_proximity_cache:$address", NULL);
+      // Try the request memory geocoding cache.
+      $cid = "geocoder_proximity_cache:$address";
+      $cache = GeocoderMemoryCache::get($cid);
       if (is_array($cache) && array_key_exists('lat', $cache) && array_key_exists('lon', $cache)) {
         return $cache;
       }
@@ -178,7 +180,7 @@ class GeocodeOrigin extends GeofieldProximitySourceBase implements ContainerFact
           'lon' => $coordinates->getLongitude(),
         ];
       }
-      $cache = $origin;
+      GeocoderMemoryCache::set($cid, $origin);
     }
     return $origin;
   }
@@ -228,10 +230,7 @@ class GeocodeOrigin extends GeofieldProximitySourceBase implements ContainerFact
 
       // Set a validation for the plugins selection.
       $form['plugins']['#element_validate'] = [
-                                                [
-                                                  get_class($this),
-                                                  'validatePluginsSettingsForm',
-                                                ],
+        [get_class($this), 'validatePluginsSettingsForm'],
       ];
 
       $form['use_autocomplete'] = [

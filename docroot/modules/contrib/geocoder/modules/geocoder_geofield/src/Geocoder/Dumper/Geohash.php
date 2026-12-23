@@ -27,7 +27,7 @@ class Geohash extends Geometry implements Dumper {
   /**
    * {@inheritdoc}
    */
-  public function dump(Location $location) {
+  public function dump(Location $location): mixed {
     return parent::dump($location)->out('geohash');
   }
 

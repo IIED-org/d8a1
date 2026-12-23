@@ -2,6 +2,7 @@
 
 namespace Drupal\geocoder\Plugin\Geocoder\Dumper;
 
+use Drupal\geocoder\Attribute\GeocoderDumper;
 use Drupal\geocoder\DumperBase;
 use Drupal\geocoder\FormatterPluginManager;
 use Geocoder\Location;
@@ -9,12 +10,11 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides an address string geocoder dumper plugin.
- *
- * @GeocoderDumper(
- *   id = "addresstext",
- *   name = "Address string"
- * )
  */
+#[GeocoderDumper(
+  id: 'addresstext',
+  name: 'Address string',
+)]
 class AddressText extends DumperBase {
 
   /**
@@ -58,6 +58,9 @@ class AddressText extends DumperBase {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(

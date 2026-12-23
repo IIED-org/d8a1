@@ -60,9 +60,7 @@ class SpanExporterFactory implements SpanExporterFactoryInterface
 
     private function getProtocol(): string
     {
-        return Configuration::has(Variables::OTEL_EXPORTER_OTLP_TRACES_PROTOCOL) ?
-            Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_TRACES_PROTOCOL) :
-            Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_PROTOCOL);
+        return Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_TRACES_PROTOCOL, Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_PROTOCOL));
     }
 
     private function getEndpoint(string $protocol): string
@@ -96,16 +94,16 @@ class SpanExporterFactory implements SpanExporterFactoryInterface
 
     private function getCompression(): string
     {
-        return Configuration::has(Variables::OTEL_EXPORTER_OTLP_TRACES_COMPRESSION) ?
-            Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_TRACES_COMPRESSION) :
-            Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_COMPRESSION, self::DEFAULT_COMPRESSION);
+        return Configuration::getEnum(
+            Variables::OTEL_EXPORTER_OTLP_TRACES_COMPRESSION,
+            Configuration::getEnum(Variables::OTEL_EXPORTER_OTLP_COMPRESSION, self::DEFAULT_COMPRESSION),
+        );
     }
 
     private function getTimeout(): float
     {
-        $value = Configuration::has(Variables::OTEL_EXPORTER_OTLP_TRACES_TIMEOUT) ?
-            Configuration::getInt(Variables::OTEL_EXPORTER_OTLP_TRACES_TIMEOUT) :
-            Configuration::getInt(Variables::OTEL_EXPORTER_OTLP_TIMEOUT);
+        $value = Configuration::getNullableInt(Variables::OTEL_EXPORTER_OTLP_TRACES_TIMEOUT)
+            ?? Configuration::getInt(Variables::OTEL_EXPORTER_OTLP_TIMEOUT);
 
         return $value/1000;
     }

@@ -36,8 +36,7 @@ class DocCommentSniff implements Sniff
     public function register()
     {
         return [T_DOC_COMMENT_OPEN_TAG];
-
-    }//end register()
+    }
 
 
     /**
@@ -179,7 +178,7 @@ class DocCommentSniff implements Sniff
                     for ($i = $start; $i < $short; $i++) {
                         if ($tokens[$i]['line'] === $tokens[$start]['line']) {
                             continue;
-                        } else if ($tokens[$i]['line'] === $tokens[$short]['line']) {
+                        } elseif ($tokens[$i]['line'] === $tokens[$short]['line']) {
                             break;
                         }
 
@@ -293,7 +292,7 @@ class DocCommentSniff implements Sniff
                     for ($i = ($shortEnd + 1); $i < $long; $i++) {
                         if ($tokens[$i]['line'] === $tokens[$shortEnd]['line']) {
                             continue;
-                        } else if ($tokens[$i]['line'] === ($tokens[$long]['line'] - 1)) {
+                        } elseif ($tokens[$i]['line'] === ($tokens[$long]['line'] - 1)) {
                             break;
                         }
 
@@ -363,7 +362,7 @@ class DocCommentSniff implements Sniff
         if ($tokens[$firstTag]['line'] !== ($tokens[$prev]['line'] + 2)
             && isset($fileShort) === false
             && in_array($tokens[$firstTag]['content'], ['@code', '@link', '@endlink']) === false
-            && isset(Tokens::$phpcsCommentTokens[$tokens[$prev]['code']]) === false
+            && isset(Tokens::PHPCS_ANNOTATION_TOKENS[$tokens[$prev]['code']]) === false
         ) {
             $error = 'There must be exactly one blank line before the tags in a doc comment';
             $fix   = $phpcsFile->addFixableError($error, $firstTag, 'SpacingBeforeTags');
@@ -378,7 +377,7 @@ class DocCommentSniff implements Sniff
                 }
 
                 $indent = str_repeat(' ', $tokens[$stackPtr]['column']);
-                $phpcsFile->fixer->addContent($prev, $phpcsFile->eolChar.$indent.'*'.$phpcsFile->eolChar);
+                $phpcsFile->fixer->addContent($prev, $phpcsFile->eolChar . $indent . '*' . $phpcsFile->eolChar);
                 $phpcsFile->fixer->endChangeset();
             }
         }
@@ -411,7 +410,7 @@ class DocCommentSniff implements Sniff
                 // we need to be more lenient later by checking if $prev is an
                 // ignore comment.
                 $prev = $phpcsFile->findPrevious(
-                    ([T_DOC_COMMENT_STRING => T_DOC_COMMENT_STRING] + Tokens::$phpcsCommentTokens),
+                    ([T_DOC_COMMENT_STRING => T_DOC_COMMENT_STRING] + Tokens::PHPCS_ANNOTATION_TOKENS),
                     ($tag - 1),
                     $tokens[$commentStart]['comment_tags'][($pos - 1)]
                 );
@@ -443,15 +442,15 @@ class DocCommentSniff implements Sniff
 
                 // All of the $checkTags sections should be separated by a blank
                 // line both before and after the sections.
-            } else if ($isNewGroup === false
+            } elseif ($isNewGroup === false
                 && (in_array($currentTag, $checkTags) === true || in_array($previousTag, $checkTags) === true)
                 && $previousTag !== $currentTag
-                && in_array($tokens[$prev]['code'], Tokens::$phpcsCommentTokens) === false
+                && in_array($tokens[$prev]['code'], Tokens::PHPCS_ANNOTATION_TOKENS) === false
             ) {
                 $error = 'Separate the %s and %s sections by a blank line.';
                 $fix   = $phpcsFile->addFixableError($error, $tag, 'TagGroupSpacing', [$previousTag, $currentTag]);
                 if ($fix === true) {
-                    $phpcsFile->fixer->replaceToken(($tag - 1), "\n".str_repeat(' ', ($tokens[$tag]['column'] - 3)).'* ');
+                    $phpcsFile->fixer->replaceToken(($tag - 1), "\n" . str_repeat(' ', ($tokens[$tag]['column'] - 3)) . '* ');
                 }
             }//end if
 
@@ -478,7 +477,7 @@ class DocCommentSniff implements Sniff
 
             // Check that there was single blank line after the tag block
             // but account for multi-line tag comments.
-            $find = Tokens::$phpcsCommentTokens;
+            $find = Tokens::PHPCS_ANNOTATION_TOKENS;
             $find[T_DOC_COMMENT_TAG] = T_DOC_COMMENT_TAG;
 
             $lastTag = $group[$pos];
@@ -502,7 +501,7 @@ class DocCommentSniff implements Sniff
                         }
 
                         $indent = str_repeat(' ', $tokens[$stackPtr]['column']);
-                        $phpcsFile->fixer->addContent($prev, $phpcsFile->eolChar.$indent.'*'.$phpcsFile->eolChar);
+                        $phpcsFile->fixer->addContent($prev, $phpcsFile->eolChar . $indent . '*' . $phpcsFile->eolChar);
                         $phpcsFile->fixer->endChangeset();
                     }
                 }
@@ -525,7 +524,7 @@ class DocCommentSniff implements Sniff
         // If there is a param group, it needs to be first; with the exception
         // of @code, @todo and link tags.
         if ($paramGroupid !== null && $paramGroupid !== 0
-            && in_array($tokens[$tokens[$commentStart]['comment_tags'][0]]['content'], ['@code', '@todo', '@link', '@endlink', '@codingStandardsIgnoreStart']) === false
+            && in_array($tokens[$tokens[$commentStart]['comment_tags'][0]]['content'], ['@code', '@todo', '@link', '@endlink']) === false
         ) {
             $error = 'Parameter tags must be defined first in a doc comment';
             $phpcsFile->addError($error, $tagGroups[$paramGroupid][0], 'ParamNotFirst');
@@ -551,8 +550,5 @@ class DocCommentSniff implements Sniff
             $foundTags[$tagName] = true;
             $lastPos = $pos;
         }
-
-    }//end process()
-
-
-}//end class
+    }
+}

@@ -81,7 +81,7 @@ dependencies:
     - field.field.node.initiative.field_year_finished
     - image.style.thumbnail
     - node.type.initiative
-    - workflows.workflow.node_added
+    - workflows.workflow.editorial
   module:
     - address
     - conditional_fields
@@ -93,6 +93,7 @@ dependencies:
     - image
     - layout_discovery
     - text
+    - text_with_summary
 third_party_settings:
   field_layout:
     id: layout_onecol

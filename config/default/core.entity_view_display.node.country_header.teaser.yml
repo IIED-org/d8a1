@@ -8,7 +8,7 @@ dependencies:
     - field.field.node.country_header.field_country
     - node.type.country_header
   module:
-    - text
+    - text_with_summary
     - user
 id: node.country_header.teaser
 targetEntityType: node

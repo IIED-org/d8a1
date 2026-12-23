@@ -9,7 +9,9 @@ use CommerceGuys\Addressing\Formatter\DefaultFormatter;
 use CommerceGuys\Addressing\Formatter\PostalLabelFormatter;
 use CommerceGuys\Addressing\Subdivision\SubdivisionRepositoryInterface;
 use Drupal\address\Element\Address as ElementAddress;
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\DependencyInjection\ServiceProviderBase;
+use Drupal\Core\Extension\ModuleHandlerInterface;
 
 /**
  * Generate an AddressService.
@@ -23,21 +25,35 @@ class AddressService extends ServiceProviderBase {
    *
    * @var \CommerceGuys\Addressing\AddressFormat\AddressFormatRepositoryInterface
    */
-  protected $addressFormatRepository;
+  protected AddressFormatRepositoryInterface $addressFormatRepository;
 
   /**
    * The country repository.
    *
    * @var \CommerceGuys\Addressing\Country\CountryRepositoryInterface
    */
-  protected $countryRepository;
+  protected CountryRepositoryInterface $countryRepository;
 
   /**
    * The subdivision repository.
    *
    * @var \CommerceGuys\Addressing\Subdivision\SubdivisionRepositoryInterface
    */
-  protected $subdivisionRepository;
+  protected SubdivisionRepositoryInterface $subdivisionRepository;
+
+  /**
+   * The module handler to invoke the alter hook.
+   *
+   * @var \Drupal\Core\Extension\ModuleHandlerInterface
+   */
+  protected ModuleHandlerInterface $moduleHandler;
+
+  /**
+   * The config factory.
+   *
+   * @var \Drupal\Core\Config\ConfigFactoryInterface
+   */
+  protected ConfigFactoryInterface $configFactory;
 
   /**
    * AddressService constructor.
@@ -48,11 +64,17 @@ class AddressService extends ServiceProviderBase {
    *   The subdivision repository.
    * @param \CommerceGuys\Addressing\Subdivision\SubdivisionRepositoryInterface $subdivision_repository
    *   The postal label formatter.
+   * @param \Drupal\Core\Extension\ModuleHandlerInterface $module_handler
+   *   The module handler.
+   * @param \Drupal\Core\Config\ConfigFactoryInterface $config_factory
+   *   The config factory.
    */
-  public function __construct(AddressFormatRepositoryInterface $address_format_repository, CountryRepositoryInterface $country_repository, SubdivisionRepositoryInterface $subdivision_repository) {
+  public function __construct(AddressFormatRepositoryInterface $address_format_repository, CountryRepositoryInterface $country_repository, SubdivisionRepositoryInterface $subdivision_repository, ModuleHandlerInterface $module_handler, ConfigFactoryInterface $config_factory) {
     $this->addressFormatRepository = $address_format_repository;
     $this->countryRepository = $country_repository;
     $this->subdivisionRepository = $subdivision_repository;
+    $this->moduleHandler = $module_handler;
+    $this->configFactory = $config_factory;
   }
 
   /**
@@ -120,6 +142,8 @@ class AddressService extends ServiceProviderBase {
     // Make sure the address_array has all values populated.
     $values = ElementAddress::applyDefaults($values);
 
+    $this->moduleHandler->alter('geocoder_address_values', $values);
+
     // Without a country code this won't work.
     if (empty($values['country_code'])) {
       return '';
@@ -146,13 +170,17 @@ class AddressService extends ServiceProviderBase {
 
     // Clean up the returned multiline address to turn it into a single line of
     // text.
-    $address_string = str_replace("\n", ' ', $address_string);
-    $address_string = str_replace("<br>", ' ', $address_string);
+    $address_string = str_replace("\n", ', ', $address_string);
+    $address_string = str_replace("<br>", ', ', $address_string);
     $address_string = strip_tags($address_string);
 
-    // In case of a country-only address, use the full country name.
+    // In case of a country-only address, optionally use the full country name.
+    // Geocoding a bare country resolves to the country centroid, which is not
+    // always desired (e.g. an optional address field with a pre-selected
+    // country but no real location). Make the fallback opt-out via config.
     if (strlen($address_string) === 0 && strlen($countrycode) !== 0) {
-      $address_string = $this->countryRepository->get($countrycode)->getName();
+      $geocode_country_only = $this->configFactory->get('geocoder.settings')->get('geocode_country_only_address') ?? TRUE;
+      $address_string = $geocode_country_only ? $this->countryRepository->get($countrycode)->getName() : '';
     }
     elseif (strlen($countrycode) !== 0) {
       // Otherwise add Country code suffix, if defined.

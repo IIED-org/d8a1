@@ -4,9 +4,11 @@ namespace Drupal\geocoder_address\Plugin\Field\FieldFormatter;
 
 use Drupal\Component\Plugin\Exception\PluginException;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\Core\Field\Attribute\FieldFormatter;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Render\RendererInterface;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Utility\LinkGeneratorInterface;
 use Drupal\geocoder\DumperPluginManager;
 use Drupal\geocoder\GeocoderInterface;
@@ -18,15 +20,14 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Plugin implementation of the Geocode formatter.
- *
- * @FieldFormatter(
- *   id = "geocoder_address",
- *   label = @Translation("Geocode address"),
- *   field_types = {
- *     "address",
- *   }
- * )
  */
+#[FieldFormatter(
+  id: 'geocoder_address',
+  label: new TranslatableMarkup('Geocode address'),
+  field_types: [
+    'address',
+  ],
+)]
 class AddressGeocodeFormatter extends GeocodeFormatter {
 
   /**

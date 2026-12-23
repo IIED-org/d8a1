@@ -6,7 +6,6 @@ dependencies:
     - field.field.node.country_header.body
     - field.field.node.country_header.field_country
     - node.type.country_header
-    - workflows.workflow.node_added
   module:
     - address
     - content_moderation
@@ -14,7 +13,7 @@ dependencies:
     - hide_revision_field
     - layout_discovery
     - path
-    - text
+    - text_with_summary
 third_party_settings:
   field_layout:
     id: layout_onecol

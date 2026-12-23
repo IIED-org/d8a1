@@ -10,15 +10,19 @@ use Drupal\Core\Site\Settings;
 use Drupal\Core\Test\TestDatabase;
 use Drupal\file\Entity\File;
 use Drupal\KernelTests\KernelTestBase;
+use Drupal\pdfpreview\PDFPreviewGenerator;
 use Drupal\Tests\imagemagick\Kernel\ToolkitSetupTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 use Psr\Log\LoggerInterface;
 
 /**
  * Test actual PDF generation.
- *
- * @coversDefaultClass \Drupal\pdfpreview\PdfPreviewGenerator
- * @group pdfpreview
  */
+#[CoversClass(PDFPreviewGenerator::class)]
+#[Group('pdfpreview')]
+#[RunTestsInSeparateProcesses]
 final class PdfPreviewGeneratorTest extends KernelTestBase implements LoggerInterface {
 
   use RfcLoggerTrait;
@@ -54,7 +58,9 @@ final class PdfPreviewGeneratorTest extends KernelTestBase implements LoggerInte
   }
 
   /**
-   * @covers ::getPdfPreview
+   * Tests generating a preview of a PDF.
+   *
+   * @see \Drupal\pdfpreview\PDFPreviewGenerator::getPDFPreview()
    */
   public function testGetPdfPreview(): void {
     $source = 'public://lorem-ipsum.pdf';

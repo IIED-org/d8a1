@@ -1,13 +1,13 @@
 name: Geocoder Geofield
-description: Providers Geocoder integration with contrib Geofield module.
-core_version_requirement: ^9.5 || ^10 || ^11
+description: Provides Geocoder integration with contrib Geofield module.
+core_version_requirement: ^10.3 || ^11 || ^12
 type: module
 package: Geocoding
 dependencies:
   - geocoder:geocoder_field
   - geofield:geofield
 
-# Information added by Drupal.org packaging script on 2024-06-28
-version: '8.x-4.24'
+# Information added by Drupal.org packaging script on 2026-12-21
+version: '12.0.1'
 project: 'geocoder'
-datestamp: 1719606015
+datestamp: 1797853997

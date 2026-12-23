@@ -4,20 +4,20 @@ namespace Drupal\geocoder_address\Plugin\Geocoder\Preprocessor;
 
 use Drupal\Core\Locale\CountryManagerInterface;
 use Drupal\geocoder_address\AddressService;
+use Drupal\geocoder_field\Attribute\GeocoderPreprocessor;
 use Drupal\geocoder_field\PreprocessorBase;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 
 /**
  * Provides a geocoder preprocessor plugin for address fields.
- *
- * @GeocoderPreprocessor(
- *   id = "address",
- *   name = "Address",
- *   field_types = {
- *     "address"
- *   }
- * )
  */
+#[GeocoderPreprocessor(
+  id: 'address',
+  name: 'Address',
+  field_types: [
+    'address',
+  ],
+)]
 class Address extends PreprocessorBase {
 
   /**

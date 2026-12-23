@@ -5,6 +5,8 @@
  * API documentation for Geocoder module.
  */
 
+use Geocoder\Query\GeocodeQuery;
+
 /**
  * Alter the Address String to Geocode.
  *
@@ -25,7 +27,7 @@ function hook_geocode_address_string_alter(string &$address_string) {
  * @param Geocoder\Query\GeocodeQuery $address
  *   The address query to geocode.
  */
-function hook_geocode_address_geocode_query(Geocoder\Query\GeocodeQuery $address) {
+function hook_geocode_address_geocode_query(GeocodeQuery $address) {
 }
 
 /**

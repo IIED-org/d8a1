@@ -10,7 +10,7 @@ dependencies:
     - node.type.page
   module:
     - field_layout
-    - text
+    - text_with_summary
     - user
 third_party_settings:
   field_layout:

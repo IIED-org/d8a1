@@ -2,13 +2,13 @@ name: PDF Preview
 type: module
 description: Show a snapshot of the first page of pdf files attached to nodes.
 package: Media
-core_version_requirement: ^10 || ^11
+core_version_requirement: ^10.3 || ^11 || ^12
 configure: pdfpreview.settings
 dependencies:
   - drupal:image
-  - imagemagick:imagemagick (>=8.x-3.7)
+  - imagemagick:imagemagick (>=4.0)
 
-# Information added by Drupal.org packaging script on 2024-06-06
-version: '8.x-1.2'
+# Information added by Drupal.org packaging script on 2026-12-15
+version: '8.x-1.3'
 project: 'pdfpreview'
-datestamp: 1717712997
+datestamp: 1797375078

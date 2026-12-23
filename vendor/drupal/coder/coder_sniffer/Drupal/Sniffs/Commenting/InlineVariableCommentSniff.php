@@ -36,8 +36,7 @@ class InlineVariableCommentSniff implements Sniff
             T_COMMENT,
             T_DOC_COMMENT_TAG,
         ];
-
-    }//end register()
+    }
 
 
     /**
@@ -66,7 +65,6 @@ class InlineVariableCommentSniff implements Sniff
             T_STATIC,
             T_ABSTRACT,
             T_CONST,
-            T_PROPERTY,
             T_INCLUDE,
             T_INCLUDE_ONCE,
             T_REQUIRE,
@@ -75,7 +73,7 @@ class InlineVariableCommentSniff implements Sniff
         ];
 
         // If this is a function/class/interface doc block comment, skip it.
-        $nextToken = $phpcsFile->findNext(Tokens::$emptyTokens, ($stackPtr + 1), null, true);
+        $nextToken = $phpcsFile->findNext(Tokens::EMPTY_TOKENS, ($stackPtr + 1), null, true);
         if (in_array($tokens[$nextToken]['code'], $ignore, true) === true) {
             return;
         }
@@ -100,7 +98,7 @@ class InlineVariableCommentSniff implements Sniff
                         // Remove all leading hashtags and slashes.
                         $varContent = ltrim($varContent, '/# ');
 
-                        $phpcsFile->fixer->replaceToken($stackPtr, ('/** '.$varContent." */\n"));
+                        $phpcsFile->fixer->replaceToken($stackPtr, ('/** ' . $varContent . " */\n"));
                     }
                 } else {
                     if ($phpcsFile->addFixableWarning($warning, $stackPtr, 'VarInline') === true) {
@@ -145,8 +143,5 @@ class InlineVariableCommentSniff implements Sniff
                 $phpcsFile->addWarning($warning, $varContentPtr, 'VarInlineOrder');
             }
         }//end if
-
-    }//end process()
-
-
-}//end class
+    }
+}

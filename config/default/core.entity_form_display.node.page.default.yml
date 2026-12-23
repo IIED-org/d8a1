@@ -7,7 +7,6 @@ dependencies:
     - field.field.node.page.field_paragraphs
     - field.field.node.page.field_standfirst
     - node.type.page
-    - workflows.workflow.node_added
   module:
     - content_moderation
     - field_layout
@@ -16,6 +15,7 @@ dependencies:
     - paragraphs
     - path
     - text
+    - text_with_summary
 third_party_settings:
   field_layout:
     id: layout_onecol

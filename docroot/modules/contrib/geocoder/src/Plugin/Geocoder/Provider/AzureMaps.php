@@ -2,18 +2,18 @@
 
 namespace Drupal\geocoder\Plugin\Geocoder\Provider;
 
+use Drupal\geocoder\Attribute\GeocoderProvider;
 use Drupal\geocoder\ConfigurableProviderUsingHandlerWithAdapterBase;
 
 /**
  * Provides a AzureMaps geocoder provider plugin.
- *
- * @GeocoderProvider(
- *   id = "azuremaps",
- *   name = "AzureMaps",
- *   handler = "\Geocoder\Provider\AzureMaps\AzureMaps",
- *   arguments = {
- *     "subscriptionKey" = ""
- *   }
- * )
  */
+#[GeocoderProvider(
+  id: 'azuremaps',
+  name: 'AzureMaps',
+  handler: '\Geocoder\Provider\AzureMaps\AzureMaps',
+  arguments: [
+    'subscriptionKey' => '',
+  ],
+)]
 class AzureMaps extends ConfigurableProviderUsingHandlerWithAdapterBase {}

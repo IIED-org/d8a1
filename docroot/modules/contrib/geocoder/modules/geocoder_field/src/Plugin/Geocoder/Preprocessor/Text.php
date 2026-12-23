@@ -2,6 +2,7 @@
 
 namespace Drupal\geocoder_field\Plugin\Geocoder\Preprocessor;
 
+use Drupal\geocoder_field\Attribute\GeocoderPreprocessor;
 use Drupal\geocoder_field\PreprocessorBase;
 
 /**
@@ -9,16 +10,15 @@ use Drupal\geocoder_field\PreprocessorBase;
  *
  * @todo [cc]: What is the reason for this plugin? It returns exactly what it
  *   receives.
- *
- * @GeocoderPreprocessor(
- *   id = "text",
- *   name = "Text",
- *   field_types = {
- *     "string",
- *     "string_long",
- *     "text",
- *     "text_long"
- *   }
- * )
  */
+#[GeocoderPreprocessor(
+  id: 'text',
+  name: 'Text',
+  field_types: [
+    'string',
+    'string_long',
+    'text',
+    'text_long',
+  ],
+)]
 class Text extends PreprocessorBase {}

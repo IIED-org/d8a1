@@ -29,7 +29,7 @@ dependencies:
     - link
     - node
     - paragraphs
-    - text
+    - text_with_summary
     - user
     - video_embed_field
 id: explore_content

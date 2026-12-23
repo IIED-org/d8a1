@@ -13,7 +13,7 @@ dependencies:
     - field.field.node.training.field_training_standfirst
     - node.type.training
   module:
-    - text
+    - text_with_summary
     - user
 id: node.training.teaser
 targetEntityType: node

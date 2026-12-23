@@ -141,6 +141,9 @@ abstract class GeocodeFormatterBase extends FormatterBase implements ContainerFa
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -162,6 +165,9 @@ abstract class GeocodeFormatterBase extends FormatterBase implements ContainerFa
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default settings, keyed by setting name.
    */
   public static function defaultSettings() {
     return parent::defaultSettings() + [
@@ -172,6 +178,9 @@ abstract class GeocodeFormatterBase extends FormatterBase implements ContainerFa
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The settings form elements.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
     $element = parent::settingsForm($form, $form_state);
@@ -215,6 +224,9 @@ abstract class GeocodeFormatterBase extends FormatterBase implements ContainerFa
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A short summary of the formatter settings.
    */
   public function settingsSummary() {
     $summary = [];
@@ -238,6 +250,9 @@ abstract class GeocodeFormatterBase extends FormatterBase implements ContainerFa
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A renderable array for the field items.
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
     $elements = [];
@@ -246,7 +261,7 @@ abstract class GeocodeFormatterBase extends FormatterBase implements ContainerFa
       $providers = $this->getEnabledGeocoderProviders();
 
       foreach ($items as $delta => $item) {
-        if ($address_collection = $this->geocoder->geocode($item->value, $providers)) {
+        if ($address_collection = $this->geocoder->geocode($item->getValue()['value'] ?? NULL, $providers)) {
           $elements[$delta] = [
             '#markup' => $address_collection instanceof AddressCollection && !$address_collection->isEmpty() && $dumper instanceof DumperInterface ? $dumper->dump($address_collection->first()) : "",
           ];

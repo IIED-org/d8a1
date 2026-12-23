@@ -5,15 +5,22 @@ namespace Drupal\Tests\pdfpreview\Unit;
 use Drupal\Component\Transliteration\TransliterationInterface;
 use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Config\ImmutableConfig;
+use Drupal\Core\File\FileSystem;
+use Drupal\Core\ImageToolkit\ImageToolkitManager;
+use Drupal\Core\Language\Language;
+use Drupal\Core\Language\LanguageManager;
+use Drupal\file\Entity\File;
 use Drupal\pdfpreview\PDFPreviewGenerator;
 use Drupal\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use Prophecy\PhpUnit\ProphecyTrait;
 
 /**
- * @coversDefaultClass \Drupal\pdfpreview\PDFPreviewGenerator
- *
- * @group pdfpreview
+ * Tests the PDF Preview generator.
  */
+#[CoversClass(PDFPreviewGenerator::class)]
+#[Group('pdfpreview')]
 class PDFPreviewGeneratorTest extends UnitTestCase {
 
   use ProphecyTrait;
@@ -34,19 +41,20 @@ class PDFPreviewGeneratorTest extends UnitTestCase {
   }
 
   /**
-   * @covers ::getDestinationURI
+   * Tests the destination URI of a preview.
+   *
+   * @see \Drupal\pdfpreview\PDFPreviewGenerator::getDestinationURI()
    */
-  public function testGetDestinationUri() {
+  public function testGetDestinationUri(): void {
     $filename = 'Test File.pdf';
     $id = '1234';
     $md5 = '117aa294817277a5c090bf18d515d885';
 
-    $file = $this->getFileMock($filename, $id);
-    $generator = $this->getPdfPreviewGeneratorMock();
+    $file = $this->getFileStub($filename, $id);
+    $generator = $this->getPdfPreviewGenerator();
 
     $reflection = new \ReflectionClass(PDFPreviewGenerator::class);
     $method = $reflection->getMethod('getDestinationURI');
-    $method->setAccessible(TRUE);
 
     $file_config = $this->prophesize(ImmutableConfig::class);
     $this->configFactory->get('system.file')->willReturn($file_config->reveal());
@@ -74,54 +82,44 @@ class PDFPreviewGeneratorTest extends UnitTestCase {
   }
 
   /**
-   * Gets a mocked PDF Preview Generator for testing.
+   * Gets a PDF Preview Generator for testing.
    *
    * @return \Drupal\pdfpreview\PDFPreviewGenerator
-   *   Mocked PDF Preview Generator.
+   *   PDF Preview Generator with stubbed dependencies.
    */
-  protected function getPdfPreviewGeneratorMock() {
-    $file_system = $this->createMock('\Drupal\Core\File\FileSystem');
+  protected function getPdfPreviewGenerator() {
+    $file_system = $this->createStub(FileSystem::class);
     $file_system
-      ->expects($this->any())
       ->method('basename')
-      ->with('public://Test File.pdf', '.pdf')
       ->willReturn('Test File');
-    $transliteration = $this->createMock(TransliterationInterface::class);
+    $transliteration = $this->createStub(TransliterationInterface::class);
     $transliteration
-      ->expects($this->any())
       ->method('transliterate')
-      ->with('Test File', 'en')
       ->willReturn('test-file');
 
-    $image_toolkit_manager = $this->createMock('\Drupal\Core\ImageToolkit\ImageToolkitManager');
+    $image_toolkit_manager = $this->createStub(ImageToolkitManager::class);
 
-    $language = $this->createMock('Drupal\Core\Language\Language');
+    $language = $this->createStub(Language::class);
     $language
-      ->expects($this->any())
       ->method('getId')
       ->willReturn('en');
 
-    $language_manager = $this->createMock('Drupal\Core\Language\LanguageManager');
+    $language_manager = $this->createStub(LanguageManager::class);
     $language_manager
-      ->expects($this->any())
       ->method('getCurrentLanguage')
       ->willReturn($language);
 
-    $generator = $this->getMockBuilder('\Drupal\pdfpreview\PDFPreviewGenerator')
-      ->setConstructorArgs([
-        $this->configFactory->reveal(),
-        $file_system,
-        $transliteration,
-        $image_toolkit_manager,
-        $language_manager,
-      ])
-      ->getMock();
-
-    return $generator;
+    return new PDFPreviewGenerator(
+      $this->configFactory->reveal(),
+      $file_system,
+      $transliteration,
+      $image_toolkit_manager,
+      $language_manager,
+    );
   }
 
   /**
-   * Gets a mocked file for testing.
+   * Gets a stubbed file for testing.
    *
    * @param string $filename
    *   The filename.
@@ -129,17 +127,12 @@ class PDFPreviewGeneratorTest extends UnitTestCase {
    *   The file id.
    *
    * @return \Drupal\file\FileInterface
-   *   The mocked file.
+   *   The stubbed file.
    */
-  protected function getFileMock($filename, $id) {
-    $methods = ['id', 'getFileUri'];
-    $file = $this->createMock('\Drupal\file\Entity\File');
-    $file->expects($this->any())
-      ->method('id')
-      ->willReturn($id);
-    $file->expects($this->any())
-      ->method('getFileUri')
-      ->willReturn('public://' . $filename);
+  protected function getFileStub($filename, $id) {
+    $file = $this->createStub(File::class);
+    $file->method('id')->willReturn($id);
+    $file->method('getFileUri')->willReturn('public://' . $filename);
     return $file;
   }
 

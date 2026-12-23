@@ -6,6 +6,7 @@ use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Field\FieldDefinitionInterface;
 use Drupal\Core\Field\FieldItemListInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\Render\Markup;
 use Drupal\Core\Render\RendererInterface;
 use Drupal\Core\Utility\LinkGeneratorInterface;
 use Drupal\geocoder\DumperPluginManager;
@@ -100,6 +101,9 @@ abstract class GeoPhpGeocodeFormatter extends FileGeocodeFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(
@@ -123,6 +127,9 @@ abstract class GeoPhpGeocodeFormatter extends FileGeocodeFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The default settings, keyed by setting name.
    */
   public static function defaultSettings() {
     return parent::defaultSettings() + [
@@ -132,6 +139,9 @@ abstract class GeoPhpGeocodeFormatter extends FileGeocodeFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   The settings form elements.
    */
   public function settingsForm(array $form, FormStateInterface $form_state) {
 
@@ -150,6 +160,9 @@ abstract class GeoPhpGeocodeFormatter extends FileGeocodeFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A short summary of the formatter settings.
    */
   public function settingsSummary() {
     $adapters = $this->geoPhpWrapper->getAdapterMap();
@@ -165,6 +178,9 @@ abstract class GeoPhpGeocodeFormatter extends FileGeocodeFormatter {
 
   /**
    * {@inheritdoc}
+   *
+   * @return array
+   *   A renderable array for the field items.
    */
   public function viewElements(FieldItemListInterface $items, $langcode) {
     $elements = [];
@@ -178,9 +194,13 @@ abstract class GeoPhpGeocodeFormatter extends FileGeocodeFormatter {
       if (array_key_exists($adapter, $adapters)) {
         foreach ($items as $delta => $item) {
           /** @var \Geometry $collection */
-          if ($collection = $this->geocoder->geocode($item->value, $providers)) {
+          if ($collection = $this->geocoder->geocode($item->getValue()['value'] ?? NULL, $providers)) {
             $elements[$delta] = [
-              '#markup' => $collection->out($adapter),
+              '#type' => 'html_tag',
+              '#tag' => 'code',
+              '#value' => Markup::create(
+                htmlspecialchars($collection->out($adapter), ENT_QUOTES | ENT_XML1, 'UTF-8')
+              ),
             ];
           }
         }

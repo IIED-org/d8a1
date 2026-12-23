@@ -16,7 +16,7 @@ abstract class ProviderUsingHandlerWithAdapterBase extends ProviderUsingHandlerB
   /**
    * The HTTP adapter.
    *
-   * @var \Http\Client\HttpClient
+   * @var \Psr\Http\Client\ClientInterface
    */
   protected $httpAdapter;
 
@@ -49,6 +49,9 @@ abstract class ProviderUsingHandlerWithAdapterBase extends ProviderUsingHandlerB
    * {@inheritdoc}
    *
    * @throws \Drupal\Component\Plugin\Exception\InvalidPluginDefinitionException
+   *
+   * @return static
+   *   The created instance.
    */
   public static function create(ContainerInterface $container, array $configuration, $plugin_id, $plugin_definition) {
     return new static(

@@ -10,6 +10,7 @@
 namespace Drupal\Sniffs\Commenting;
 
 use PHP_CodeSniffer\Files\File;
+use PHP_CodeSniffer\Sniffs\AbstractScopeSniff;
 use PHP_CodeSniffer\Sniffs\AbstractVariableSniff;
 use PHP_CodeSniffer\Util\Tokens;
 
@@ -28,6 +29,15 @@ class VariableCommentSniff extends AbstractVariableSniff
 
 
     /**
+     * Only listen to variables within OO scopes.
+     */
+    public function __construct()
+    {
+        AbstractScopeSniff::__construct(Tokens::OO_SCOPE_TOKENS, [T_VARIABLE], false);
+    }
+
+
+    /**
      * Called to process class member vars.
      *
      * @param \PHP_CodeSniffer\Files\File $phpcsFile The file being scanned.
@@ -36,29 +46,31 @@ class VariableCommentSniff extends AbstractVariableSniff
      *
      * @return void
      */
-    public function processMemberVar(File $phpcsFile, $stackPtr)
+    public function processMemberVar(File $phpcsFile, int $stackPtr)
     {
         $tokens = $phpcsFile->getTokens();
-        $ignore = ([
-            T_PUBLIC            => T_PUBLIC,
-            T_PRIVATE           => T_PRIVATE,
-            T_PROTECTED         => T_PROTECTED,
-            T_VAR               => T_VAR,
-            T_STATIC            => T_STATIC,
-            T_READONLY          => T_READONLY,
-            T_WHITESPACE        => T_WHITESPACE,
-            T_STRING            => T_STRING,
-            T_NS_SEPARATOR      => T_NS_SEPARATOR,
-            T_NAMESPACE         => T_NAMESPACE,
-            T_NULLABLE          => T_NULLABLE,
-            T_TYPE_UNION        => T_TYPE_UNION,
-            T_TYPE_INTERSECTION => T_TYPE_INTERSECTION,
-            T_NULL              => T_NULL,
-            T_TRUE              => T_TRUE,
-            T_FALSE             => T_FALSE,
-            T_SELF              => T_SELF,
-            T_PARENT            => T_PARENT,
-        ] + Tokens::$phpcsCommentTokens);
+
+        $ignore  = Tokens::SCOPE_MODIFIERS;
+        $ignore += Tokens::NAME_TOKENS;
+        $ignore += Tokens::PHPCS_ANNOTATION_TOKENS;
+        $ignore += [
+            T_VAR                    => T_VAR,
+            T_STATIC                 => T_STATIC,
+            T_READONLY               => T_READONLY,
+            T_FINAL                  => T_FINAL,
+            T_ABSTRACT               => T_ABSTRACT,
+            T_WHITESPACE             => T_WHITESPACE,
+            T_NULLABLE               => T_NULLABLE,
+            T_TYPE_UNION             => T_TYPE_UNION,
+            T_TYPE_INTERSECTION      => T_TYPE_INTERSECTION,
+            T_TYPE_OPEN_PARENTHESIS  => T_TYPE_OPEN_PARENTHESIS,
+            T_TYPE_CLOSE_PARENTHESIS => T_TYPE_CLOSE_PARENTHESIS,
+            T_NULL                   => T_NULL,
+            T_TRUE                   => T_TRUE,
+            T_FALSE                  => T_FALSE,
+            T_SELF                   => T_SELF,
+            T_PARENT                 => T_PARENT,
+        ];
 
         for ($commentEnd = ($stackPtr - 1); $commentEnd >= 0; $commentEnd--) {
             if (isset($ignore[$tokens[$commentEnd]['code']]) === true) {
@@ -89,11 +101,11 @@ class VariableCommentSniff extends AbstractVariableSniff
                 $phpcsFile->fixer->beginChangeset();
                 $comment = '';
                 for ($i = $commentEnd; $tokens[$i]['code'] === T_COMMENT; $i--) {
-                    $comment = ' *'.ltrim($tokens[$i]['content'], '/* ').$comment;
+                    $comment = ' *' . ltrim($tokens[$i]['content'], '/* ') . $comment;
                     $phpcsFile->fixer->replaceToken($i, '');
                 }
 
-                $phpcsFile->fixer->replaceToken($commentEnd, "/**\n".rtrim($comment, "*/\n")."\n */\n");
+                $phpcsFile->fixer->replaceToken($commentEnd, "/**\n" . rtrim($comment, "*/\n") . "\n */\n");
                 $phpcsFile->fixer->endChangeset();
             }
 
@@ -119,7 +131,7 @@ class VariableCommentSniff extends AbstractVariableSniff
                 } else {
                     $foundVar = $tag;
                 }
-            } else if ($tokens[$tag]['content'] === '@see') {
+            } elseif ($tokens[$tag]['content'] === '@see') {
                 // Make sure the tag isn't empty.
                 $string = $phpcsFile->findNext(T_DOC_COMMENT_STRING, $tag, $commentEnd);
                 if ($string === false || $tokens[$string]['line'] !== $tokens[$tag]['line']) {
@@ -133,7 +145,7 @@ class VariableCommentSniff extends AbstractVariableSniff
         if ($foundVar === null) {
             // If there's an inline type argument then you may omit the @var comment.
             // Check if there's a type between the variable name and the comment end.
-            if ($phpcsFile->findPrevious([T_STRING], $stackPtr, $commentEnd) !== false) {
+            if ($phpcsFile->findPrevious(Tokens::NAME_TOKENS, $stackPtr, $commentEnd) !== false) {
                 return;
             }
 
@@ -178,7 +190,7 @@ class VariableCommentSniff extends AbstractVariableSniff
             if ($fix === true) {
                 $phpcsFile->fixer->replaceToken(($foundVar + 2), $matches[1]);
             }
-        } else if ($varType !== $suggestedType) {
+        } elseif ($varType !== $suggestedType) {
             $error = 'Expected "%s" but found "%s" for @var tag in member variable comment';
             $data  = [
                 $suggestedType,
@@ -189,8 +201,7 @@ class VariableCommentSniff extends AbstractVariableSniff
                 $phpcsFile->fixer->replaceToken(($foundVar + 2), $suggestedType);
             }
         }//end if
-
-    }//end processMemberVar()
+    }
 
 
     /**
@@ -204,10 +215,9 @@ class VariableCommentSniff extends AbstractVariableSniff
      *
      * @return void
      */
-    protected function processVariable(File $phpcsFile, $stackPtr)
+    protected function processVariable(File $phpcsFile, int $stackPtr)
     {
-
-    }//end processVariable()
+    }
 
 
     /**
@@ -221,10 +231,7 @@ class VariableCommentSniff extends AbstractVariableSniff
      *
      * @return void
      */
-    protected function processVariableInString(File $phpcsFile, $stackPtr)
+    protected function processVariableInString(File $phpcsFile, int $stackPtr)
     {
-
-    }//end processVariableInString()
-
-
-}//end class
+    }
+}

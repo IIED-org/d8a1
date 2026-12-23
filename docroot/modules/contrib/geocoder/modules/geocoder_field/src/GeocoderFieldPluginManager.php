@@ -9,7 +9,8 @@ use Drupal\Core\Entity\EntityFieldManagerInterface;
 use Drupal\Core\Extension\ModuleHandlerInterface;
 use Drupal\Core\Plugin\DefaultPluginManager;
 use Drupal\Core\StringTranslation\TranslatableMarkup;
-use Drupal\geocoder_field\Annotation\GeocoderField;
+use Drupal\geocoder_field\Annotation\GeocoderField as GeocoderFieldAnnotation;
+use Drupal\geocoder_field\Attribute\GeocoderField;
 
 /**
  * The Geocoder Field Plugin manager.
@@ -52,7 +53,7 @@ class GeocoderFieldPluginManager extends DefaultPluginManager {
     PreprocessorPluginManager $preprocessor_plugin_manager,
     EntityFieldManagerInterface $entity_field_manager,
   ) {
-    parent::__construct('Plugin/Geocoder/Field', $namespaces, $module_handler, GeocoderFieldPluginInterface::class, GeocoderField::class);
+    parent::__construct('Plugin/Geocoder/Field', $namespaces, $module_handler, GeocoderFieldPluginInterface::class, GeocoderField::class, GeocoderFieldAnnotation::class);
     $this->alterInfo('geocode_field_info');
     $this->setCacheBackend($cache_backend, 'geocode_field_plugins');
 

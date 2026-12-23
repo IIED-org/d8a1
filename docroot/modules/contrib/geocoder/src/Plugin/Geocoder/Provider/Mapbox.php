@@ -3,6 +3,7 @@
 namespace Drupal\geocoder\Plugin\Geocoder\Provider;
 
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\geocoder\Attribute\GeocoderProvider;
 use Drupal\geocoder\ConfigurableProviderUsingHandlerWithAdapterBase;
 use Geocoder\Provider\Mapbox\Mapbox as MapboxProvider;
 use Geocoder\Provider\Provider;
@@ -10,18 +11,17 @@ use Geocoder\Query\GeocodeQuery;
 
 /**
  * Provides a Mapbox geocoder provider plugin.
- *
- * @GeocoderProvider(
- *   id = "mapbox",
- *   name = "Mapbox",
- *   handler = "\Geocoder\Provider\Mapbox\Mapbox",
- *   arguments = {
- *     "accessToken" = "",
- *     "country" = "",
- *     "geocodingMode" = "mapbox.places",
- *   }
- * )
  */
+#[GeocoderProvider(
+  id: 'mapbox',
+  name: 'Mapbox',
+  handler: '\Geocoder\Provider\Mapbox\Mapbox',
+  arguments: [
+    'accessToken' => '',
+    'country' => '',
+    'geocodingMode' => 'mapbox.places',
+  ],
+)]
 class Mapbox extends ConfigurableProviderUsingHandlerWithAdapterBase {
 
   /**
