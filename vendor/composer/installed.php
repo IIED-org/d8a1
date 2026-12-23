@@ -3,7 +3,7 @@
         'name' => 'acquia/acquia-ra-composer',
         'pretty_version' => 'dev-main',
         'version' => 'dev-main',
-        'reference' => 'b688c2637f3402115ce5cf6a79031a5827beb302',
+        'reference' => '3e2a094ef9cd2338b2b026e02370b1832701fae9',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -13,7 +13,7 @@
         'acquia/acquia-ra-composer' => array(
             'pretty_version' => 'dev-main',
             'version' => 'dev-main',
-            'reference' => 'b688c2637f3402115ce5cf6a79031a5827beb302',
+            'reference' => '3e2a094ef9cd2338b2b026e02370b1832701fae9',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),
